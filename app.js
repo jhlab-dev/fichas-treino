@@ -69,6 +69,152 @@
   };
 
   /* ==========================================================================
+     GERENCIAMENTO DE TEMA (SISTEMA + ALTERNÂNCIA MANUAL CLARO / ESCURO)
+     ========================================================================== */
+
+  const THEME_STORAGE_KEY = 'treinopro_theme_v1';
+  let themeTransitionTimer = null;
+  let themeInitialized = false;
+
+  function getSavedTheme() {
+    try {
+      const val = localStorage.getItem(THEME_STORAGE_KEY);
+      if (val === 'dark' || val === 'light') return val;
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getSystemTheme() {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
+      }
+    } catch (e) {
+      // ignora
+    }
+    return 'light';
+  }
+
+  function getCurrentTheme() {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'dark' || attr === 'light') return attr;
+    return getSavedTheme() || getSystemTheme();
+  }
+
+  function getThemeToggleMeta(theme) {
+    const isDark = theme === 'dark';
+    return {
+      icon: isDark ? '☀️' : '🌙',
+      label: isDark ? 'Mudar para modo claro' : 'Mudar para modo escuro',
+      pressed: isDark ? 'true' : 'false'
+    };
+  }
+
+  function buildThemeToggleHtml(extraClass) {
+    const meta = getThemeToggleMeta(getCurrentTheme());
+    const cls = 'theme-toggle-btn' + (extraClass ? ' ' + extraClass : '');
+    return (
+      '<button type="button" class="' + cls + '" data-theme-toggle="1" ' +
+        'aria-label="' + meta.label + '" title="' + meta.label + '" aria-pressed="' + meta.pressed + '">' +
+        '<span class="theme-toggle-icon" aria-hidden="true">' + meta.icon + '</span>' +
+      '</button>'
+    );
+  }
+
+  function syncThemeToggleButtons(theme) {
+    const meta = getThemeToggleMeta(theme);
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-label', meta.label);
+      btn.setAttribute('title', meta.label);
+      btn.setAttribute('aria-pressed', meta.pressed);
+      const iconEl = btn.querySelector('.theme-toggle-icon');
+      if (iconEl) {
+        iconEl.textContent = meta.icon;
+      } else {
+        btn.textContent = meta.icon;
+      }
+    });
+  }
+
+  function applyTheme(theme, options) {
+    const normalized = theme === 'dark' ? 'dark' : 'light';
+    const opts = options || {};
+
+    if (opts.animate) {
+      document.documentElement.classList.add('theme-transition');
+      if (themeTransitionTimer) clearTimeout(themeTransitionTimer);
+      themeTransitionTimer = setTimeout(function () {
+        document.documentElement.classList.remove('theme-transition');
+        themeTransitionTimer = null;
+      }, 220);
+    }
+
+    document.documentElement.setAttribute('data-theme', normalized);
+
+    const metaTheme = document.getElementById('meta-theme-color');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', normalized === 'dark' ? '#0b1120' : '#0b1220');
+    }
+
+    if (opts.persist) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, normalized);
+      } catch (e) {
+        // ignora se storage indisponível
+      }
+    }
+
+    syncThemeToggleButtons(normalized);
+  }
+
+  function toggleTheme() {
+    const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next, { persist: true, animate: true });
+  }
+
+  function initTheme() {
+    applyTheme(getSavedTheme() || getSystemTheme(), { persist: false, animate: false });
+    if (themeInitialized) return;
+    themeInitialized = true;
+
+    // Delegação global para alternar o tema sem re-renderizar telas nem perder dados digitados
+    document.addEventListener('click', function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
+      if (!btn) return;
+      e.preventDefault();
+      toggleTheme();
+    });
+
+    // Responde ao vivo a mudanças do tema do sistema operacional quando não há escolha manual
+    try {
+      if (window.matchMedia) {
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const onSystemChange = function (evt) {
+          if (!getSavedTheme()) {
+            applyTheme(evt.matches ? 'dark' : 'light', { persist: false, animate: true });
+          }
+        };
+        if (typeof mediaQuery.addEventListener === 'function') {
+          mediaQuery.addEventListener('change', onSystemChange);
+        } else if (typeof mediaQuery.addListener === 'function') {
+          mediaQuery.addListener(onSystemChange);
+        }
+      }
+    } catch (e) {
+      // ignora
+    }
+
+    // Sincroniza o tema entre abas abertas do mesmo navegador
+    window.addEventListener('storage', function (e) {
+      if (e.key === THEME_STORAGE_KEY) {
+        applyTheme(getSavedTheme() || getSystemTheme(), { persist: false, animate: true });
+      }
+    });
+  }
+
+  /* ==========================================================================
      UTILITÁRIOS DE SEGURANÇA, FORMATAÇÃO E CLIPBOARD
      ========================================================================== */
 
@@ -290,6 +436,7 @@
   }
 
   async function init() {
+    initTheme();
     const route = parseRoute();
 
     if (route.isStudentRoute) {
@@ -434,6 +581,7 @@
     document.title = 'Acesso do Professor — ' + brand;
 
     els.pinGate.innerHTML =
+      '<div class="pin-theme-toggle">' + buildThemeToggleHtml() + '</div>' +
       '<div class="pin-card">' +
         '<div class="brand-mark" style="margin:0 auto 14px;width:48px;height:48px;font-size:1.25rem;">' + escapeHtml(getInitials(brand)) + '</div>' +
         '<h1 style="margin:0 0 6px;font-size:1.3rem;">' + escapeHtml(brand) + '</h1>' +
@@ -528,6 +676,7 @@
           '<button type="button" class="btn btn-sm btn-ghost-dark" id="btn-open-settings">⚙ Configurações</button>' +
           '<button type="button" class="btn btn-sm btn-ghost-dark" id="btn-open-backup">💾 Backup / Restaurar</button>' +
           '<button type="button" class="btn btn-sm btn-ghost-dark" id="btn-lock-panel" title="Bloquear Área do Professor">🔒 Sair</button>' +
+          buildThemeToggleHtml() +
         '</div>' +
       '</div>';
 
@@ -1386,6 +1535,7 @@
     if (!data || !data.student) {
       document.title = 'Ficha não encontrada — Personal Treinos';
       els.studentContent.innerHTML =
+        '<div class="not-found-theme-toggle">' + buildThemeToggleHtml('theme-toggle-surface') + '</div>' +
         '<div class="student-not-found">' +
           '<div style="font-size:2.4rem;margin-bottom:8px;">🏋️</div>' +
           '<h2>Ficha de treino não encontrada</h2>' +
@@ -1580,9 +1730,12 @@
         '<div class="student-hero-inner">' +
           '<div class="student-brand-row">' +
             '<span class="student-brand-tag">⚡ ' + escapeHtml(brand) + '</span>' +
-            (contactWaUrl
-              ? '<a class="btn btn-whatsapp btn-sm" href="' + escapeHtml(contactWaUrl) + '" target="_blank" rel="noopener noreferrer">💬 Falar com o Personal</a>'
-              : '') +
+            '<div class="student-brand-actions">' +
+              (contactWaUrl
+                ? '<a class="btn btn-whatsapp btn-sm" href="' + escapeHtml(contactWaUrl) + '" target="_blank" rel="noopener noreferrer">💬 Falar com o Personal</a>'
+                : '') +
+              buildThemeToggleHtml() +
+            '</div>' +
           '</div>' +
           '<h1 class="student-greeting">Olá, ' + escapeHtml(student.name) + '!</h1>' +
           '<div class="student-hero-badges">' +
@@ -1594,6 +1747,30 @@
           (student.notes
             ? '<div class="student-notes-box"><strong>Recado do Personal:</strong> ' + escapeHtml(student.notes) + '</div>'
             : '') +
+          '<details class="student-rir-box">' +
+            '<summary class="student-rir-summary">' +
+              '<span class="student-rir-heading">💡 <strong>O que é RIR?</strong> <span class="student-rir-sub">Repetições na Reserva</span></span>' +
+              '<span class="student-rir-chevron"><span>Ver guia</span> <span class="student-rir-arrow" aria-hidden="true">▾</span></span>' +
+            '</summary>' +
+            '<div class="student-rir-body">' +
+              '<p class="student-rir-lead"><strong>RIR (Repetições na Reserva)</strong> indica quantas repetições você ainda conseguiria fazer com boa técnica antes da falha.</p>' +
+              '<p class="student-rir-example"><strong>Exemplo (RIR 2):</strong> se com aquele peso você falharia na 12ª repetição, faça <strong>10</strong> e deixe <strong>2 na reserva</strong>.</p>' +
+              '<div class="student-rir-scale">' +
+                '<div class="student-rir-chip">' +
+                  '<span class="rir-badge rir-badge-light">RIR 3–4</span>' +
+                  '<span class="rir-desc">Leve / Moderado <span class="rir-muted">(adaptação ou pré-esporte)</span></span>' +
+                '</div>' +
+                '<div class="student-rir-chip">' +
+                  '<span class="rir-badge rir-badge-mid">RIR 2–3</span>' +
+                  '<span class="rir-desc">Moderado / Forte <span class="rir-muted">(base de hipertrofia)</span></span>' +
+                '</div>' +
+                '<div class="student-rir-chip">' +
+                  '<span class="rir-badge rir-badge-high">RIR 1–2</span>' +
+                  '<span class="rir-desc">Intenso <span class="rir-muted">(próximo da falha técnica)</span></span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</details>' +
         '</div>' +
       '</header>' +
 
@@ -2688,9 +2865,7 @@
           }
           Store.saveDB(parsed);
           state.db = Store.loadDB();
-          if (state.db.trainer && state.db.trainer.pin) {
-            markPinUnlocked();
-          }
+          markPinUnlocked();
           await Store.syncDB(state.db);
           closeModal();
           state.trainerPage = 'dashboard';
