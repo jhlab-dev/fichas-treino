@@ -206,6 +206,114 @@
       url: 'https://musclewiki.com/exercise/forearm-plank',
       defaultRest: 45,
       tip: 'Quadril alinhado com os ombros, glúteos e abdômen bem contraídos.'
+    },
+    {
+      name: 'Supino Reto na Máquina',
+      enName: 'Machine Chest Press',
+      muscle: 'Peito',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-chest-press',
+      defaultRest: 90,
+      tip: 'Escápulas estáveis e amplitude confortável sem desconforto articular.'
+    },
+    {
+      name: 'Puxada à Frente Pegada Neutra',
+      enName: 'Neutral Pulldown',
+      muscle: 'Costas',
+      equipment: 'Polia / Máquina',
+      url: 'https://musclewiki.com/exercise/neutral-pulldown',
+      defaultRest: 90,
+      tip: 'Trazer à região alta do peito conduzindo os cotovelos para baixo.'
+    },
+    {
+      name: 'Remada Articulada com Apoio',
+      enName: 'Machine Plate Loaded Row',
+      muscle: 'Costas',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-plate-loaded-row',
+      defaultRest: 90,
+      tip: 'Peito apoiado, evitando impulsionar o tronco.'
+    },
+    {
+      name: 'Desenvolvimento de Ombros Máquina',
+      enName: 'Machine Overhand Overhead Press',
+      muscle: 'Ombros',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-overhand-overhead-press',
+      defaultRest: 75,
+      tip: 'Amplitude confortável sem elevar excessivamente os ombros.'
+    },
+    {
+      name: 'Rosca na Polia com Barra W',
+      enName: 'Cable Bar Curl',
+      muscle: 'Bíceps',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-bar-curl',
+      defaultRest: 60,
+      tip: 'Cotovelos estáveis ao lado do tronco sem balançar o corpo.'
+    },
+    {
+      name: 'Rosca Martelo na Polia',
+      enName: 'Cable Rope Hammer Curl',
+      muscle: 'Bíceps / Antebraço',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-rope-hammer-curl',
+      defaultRest: 60,
+      tip: 'Pegada neutra com corda, evitando compensação com o tronco.'
+    },
+    {
+      name: 'Agachamento Hack',
+      enName: 'Machine Hack Squat',
+      muscle: 'Quadríceps',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-hack-squat',
+      defaultRest: 120,
+      tip: 'Costas apoiadas, joelhos alinhados e descida controlada.'
+    },
+    {
+      name: 'Cadeira Extensora',
+      enName: 'Machine Leg Extension',
+      muscle: 'Quadríceps',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-leg-extension',
+      defaultRest: 75,
+      tip: 'Movimento controlado sem dar trancos na subida.'
+    },
+    {
+      name: 'Flexora em Pé na Máquina',
+      enName: 'Machine Standing Hamstring Curl',
+      muscle: 'Posterior de Coxa',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-standing-hamstring-curl',
+      defaultRest: 75,
+      tip: 'Execução unilateral com apoio estável e retorno controlado.'
+    },
+    {
+      name: 'Elevação Pélvica na Máquina',
+      enName: 'Machine Hip Thrust',
+      muscle: 'Glúteos',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-hip-thrust',
+      defaultRest: 90,
+      tip: 'Elevar o quadril sem hiperextender a lombar no topo.'
+    },
+    {
+      name: 'Leg Press Unilateral',
+      enName: 'Machine Single Leg Leg Press',
+      muscle: 'Quadríceps / Glúteos',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-single-leg-leg-press',
+      defaultRest: 75,
+      tip: 'Mesma amplitude em ambos os lados sem inclinar a pelve.'
+    },
+    {
+      name: 'Panturrilha Sentada',
+      enName: 'Machine Seated Calf Raises',
+      muscle: 'Panturrilha',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-seated-calf-raises',
+      defaultRest: 60,
+      tip: 'Controlar o início e o final de cada repetição sem quicar.'
     }
   ];
 
