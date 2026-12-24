@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>Personal Treinos — Fichas de Treino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Tela de PIN opcional do Professor -->
+  <section id="pin-gate" class="pin-gate hidden" aria-label="Acesso protegido por PIN"></section>
+
+  <!-- Painel do Professor -->
+  <div id="trainer-view" class="hidden">
+    <header id="trainer-topbar" class="topbar"></header>
+    <main id="trainer-main" class="container"></main>
+  </div>
+
+  <!-- Área do Aluno (Mobile-First) -->
+  <div id="student-view" class="hidden">
+    <div id="preview-banner" class="preview-banner hidden" role="status"></div>
+    <div id="student-content" class="student-app"></div>
+    <aside id="rest-timer-dock" class="rest-timer-dock hidden" aria-label="Cronômetro de descanso" aria-live="polite"></aside>
+  </div>
+
+  <!-- Modais dinâmicos -->
+  <div id="modal-root"></div>
+
+  <!-- Notificações rápidas -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="musclewiki-catalog.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
