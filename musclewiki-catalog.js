@@ -575,6 +575,60 @@
       url: 'https://musclewiki.com/exercise/side-plank',
       defaultRest: 45,
       tip: 'Cotovelo abaixo do ombro, quadril elevado e corpo alinhado durante toda a isometria.'
+    },
+    {
+      name: 'Remada Cavalinho / Articulada com Apoio',
+      enName: 'Machine Plate Loaded T-Bar Row',
+      muscle: 'Costas',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-plate-loaded-t-bar-row',
+      defaultRest: 105,
+      tip: 'Peito apoiado no suporte, evitar impulso com a lombar e completar a retração escapular.'
+    },
+    {
+      name: 'Coice na Polia — Extensão de Quadril',
+      enName: 'Cable Standing Glute Kickback',
+      muscle: 'Glúteos',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-standing-glute-kickback',
+      defaultRest: 75,
+      tip: 'Tornozeleira no cabo baixo, tronco firme e extensão controlada do quadril sem arquear a lombar.'
+    },
+    {
+      name: 'Abdominal na Polia Alta com Barra',
+      enName: 'Cable Row Bar Kneeling Crunch',
+      muscle: 'Abdômen',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-row-bar-kneeling-crunch',
+      defaultRest: 60,
+      tip: 'Flexionar a coluna levando as costelas em direção à pelve sem puxar com os braços.'
+    },
+    {
+      name: 'Panturrilha no Leg Press',
+      enName: 'Machine Horizontal Leg Press Calf Raise',
+      muscle: 'Panturrilha',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-horizontal-leg-press-calf-raise',
+      defaultRest: 75,
+      tip: 'Amplitude completa no tornozelo sem travar os joelhos e com pausa controlada.'
+    },
+    {
+      name: 'Bicicleta Ergométrica',
+      enName: 'Stationary Bike',
+      muscle: 'Cardio / Baixo Impacto',
+      equipment: 'Cardio',
+      url: 'https://musclewiki.com/exercise/stationary-bike',
+      defaultRest: 0,
+      tip: 'Manter cadência estável em intensidade leve a moderada, ajustando o selim na altura do quadril.'
+    },
+    {
+      name: 'Caminhada na Esteira',
+      enName: 'Treadmill Walk',
+      muscle: 'Cardio / Sustentável',
+      equipment: 'Cardio',
+      url: 'https://musclewiki.com/exercise/treadmill-walk',
+      defaultRest: 0,
+      tip: 'Postura ereta, passada natural e ritmo moderado sustentável.'
     }
   ];
 
