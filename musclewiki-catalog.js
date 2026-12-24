@@ -314,6 +314,267 @@
       url: 'https://musclewiki.com/exercise/machine-seated-calf-raises',
       defaultRest: 60,
       tip: 'Controlar o início e o final de cada repetição sem quicar.'
+    },
+    {
+      name: 'Supino Reto com Halteres',
+      enName: 'Dumbbell Bench Press',
+      muscle: 'Peito',
+      equipment: 'Halteres',
+      url: 'https://musclewiki.com/exercise/dumbbell-bench-press',
+      defaultRest: 90,
+      tip: 'Escápulas retraídas, pés firmes no chão e descida controlada até a linha do peito.'
+    },
+    {
+      name: 'Crucifixo Inclinado com Halteres',
+      enName: 'Dumbbell Incline Chest Flys',
+      muscle: 'Peito Superior',
+      equipment: 'Halteres',
+      url: 'https://musclewiki.com/exercise/dumbbell-incline-chest-flys',
+      defaultRest: 75,
+      tip: 'Banco em 30 graus, leve flexão nos cotovelos e abertura controlada sem sobrecarregar os ombros.'
+    },
+    {
+      name: 'Stiff com Barra',
+      enName: 'Barbell Stiff Leg Deadlifts',
+      muscle: 'Posterior / Glúteos',
+      equipment: 'Barra',
+      url: 'https://musclewiki.com/exercise/barbell-stiff-leg-deadlifts',
+      defaultRest: 90,
+      tip: 'Barra rente às pernas, quadril para trás e coluna sempre neutra.'
+    },
+    {
+      name: 'Levantamento Terra Romeno / RDL com Barra',
+      enName: 'Barbell Romanian Deadlift',
+      muscle: 'Posterior / Glúteos',
+      equipment: 'Barra',
+      url: 'https://musclewiki.com/exercise/barbell-romanian-deadlift',
+      defaultRest: 90,
+      tip: 'Joelhos semiflexionados, quadril para trás com controle e coluna firme.'
+    },
+    {
+      name: 'Tríceps Pulley na Barra',
+      enName: 'Cable Bar Pushdown',
+      muscle: 'Tríceps',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-bar-pushdown',
+      defaultRest: 60,
+      tip: 'Cotovelos fixos ao lado do tronco e punhos alinhados durante toda a extensão.'
+    },
+    {
+      name: 'Tríceps Testa na Polia',
+      enName: 'Cable Rope Skullcrusher',
+      muscle: 'Tríceps',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-rope-skullcrusher',
+      defaultRest: 60,
+      tip: 'Cotovelos estáveis apontados para frente e extensão completa com controle.'
+    },
+    {
+      name: 'Tríceps Francês na Polia',
+      enName: 'Cable Rope Overhead Tricep Extension',
+      muscle: 'Tríceps',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-rope-overhead-tricep-extension',
+      defaultRest: 75,
+      tip: 'Cotovelos próximos à cabeça, abdômen firme e extensão controlada acima da cabeça.'
+    },
+    {
+      name: 'Elevação Lateral na Polia',
+      enName: 'Cable Low Single Arm Lateral Raise',
+      muscle: 'Ombro Lateral',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-low-single-arm-lateral-raise',
+      defaultRest: 60,
+      tip: 'Tensão constante no cabo; elevar até a linha do ombro sem balançar o tronco.'
+    },
+    {
+      name: 'Crucifixo Inverso na Máquina',
+      enName: 'Machine Reverse Fly',
+      muscle: 'Posterior de Ombro',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-reverse-fly',
+      defaultRest: 60,
+      tip: 'Peito apoiado no encosto, focar deltoide posterior sem encolher os ombros.'
+    },
+    {
+      name: 'Rosca Direta com Barra W',
+      enName: 'EZ Bar Curl',
+      muscle: 'Bíceps',
+      equipment: 'Barra W',
+      url: 'https://musclewiki.com/exercise/ez-bar-curl',
+      defaultRest: 60,
+      tip: 'Pegada confortável nos punhos, cotovelos estáveis e descida controlada.'
+    },
+    {
+      name: 'Rosca Scott com Barra W',
+      enName: 'EZ Bar Preacher Curl',
+      muscle: 'Bíceps',
+      equipment: 'Barra W',
+      url: 'https://musclewiki.com/exercise/ez-bar-preacher-curl',
+      defaultRest: 75,
+      tip: 'Braços bem apoiados no banco Scott e controle total no final da descida.'
+    },
+    {
+      name: 'Rosca Inclinada com Halteres',
+      enName: 'Dumbbell Incline Curl',
+      muscle: 'Bíceps',
+      equipment: 'Halteres',
+      url: 'https://musclewiki.com/exercise/dumbbell-incline-curl',
+      defaultRest: 75,
+      tip: 'Banco inclinado a ~45°, cotovelos atrás da linha do tronco sem usar impulso dos ombros.'
+    },
+    {
+      name: 'Abdominal na Máquina',
+      enName: 'Machine Crunch',
+      muscle: 'Abdômen',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-crunch',
+      defaultRest: 60,
+      tip: 'Priorizar a flexão da coluna torácica sem puxar o peso com os braços.'
+    },
+    {
+      name: 'Abdominal na Polia',
+      enName: 'Cable Rope Kneeling Crunch',
+      muscle: 'Abdômen',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-rope-kneeling-crunch',
+      defaultRest: 60,
+      tip: 'Flexionar o tronco levando as costelas em direção à pelve, sem apenas dobrar o quadril.'
+    },
+    {
+      name: 'Elevação de Joelhos na Barra',
+      enName: 'Hanging Knee Raises',
+      muscle: 'Abdômen',
+      equipment: 'Peso Corporal',
+      url: 'https://musclewiki.com/exercise/hanging-knee-raises',
+      defaultRest: 60,
+      tip: 'Evitar balanço e fazer leve retroversão pélvica no topo do movimento.'
+    },
+    {
+      name: 'Elevação de Pernas',
+      enName: 'Laying Leg Raises',
+      muscle: 'Abdômen Infra',
+      equipment: 'Peso Corporal',
+      url: 'https://musclewiki.com/exercise/laying-leg-raises',
+      defaultRest: 60,
+      tip: 'Manter a lombar apoiada no colchonete e controlar a descida das pernas.'
+    },
+    {
+      name: 'Cadeira Adutora',
+      enName: 'Machine Hip Adduction',
+      muscle: 'Adutores',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-hip-adduction',
+      defaultRest: 60,
+      tip: 'Lombar apoiada no banco, fechamento controlado com pausa de 1s e abertura lenta.'
+    },
+    {
+      name: 'Coice na Máquina',
+      enName: 'Machine Glute Kickback',
+      muscle: 'Glúteos',
+      equipment: 'Máquina',
+      url: 'https://musclewiki.com/exercise/machine-glute-kickback',
+      defaultRest: 75,
+      tip: 'Estender o quadril com controle e segurar 1s no topo sem arquear a lombar.'
+    },
+    {
+      name: 'Agachamento no Smith / Barra Guiada',
+      enName: 'Smith Machine Squat',
+      muscle: 'Quadríceps / Glúteos',
+      equipment: 'Smith / Máquina',
+      url: 'https://musclewiki.com/exercise/smith-machine-squat',
+      defaultRest: 120,
+      tip: 'Pés levemente à frente da linha da barra, tronco firme e amplitude confortável.'
+    },
+    {
+      name: 'Coice na Polia',
+      enName: 'Cable Standing Straight Leg Glute Kickback',
+      muscle: 'Glúteos',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-standing-straight-leg-glute-kickback',
+      defaultRest: 60,
+      tip: 'Core travado para proteger a lombar; estender o quadril com pausa de 1s na contração.'
+    },
+    {
+      name: 'Abdução de Quadril na Polia',
+      enName: 'Cable Standing Hip Abduction',
+      muscle: 'Glúteo Médio',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-standing-hip-abduction',
+      defaultRest: 60,
+      tip: 'Tronco ereto apoiado na polia; abrir a perna lateralmente sem inclinar o tronco.'
+    },
+    {
+      name: 'Agachamento Búlgaro com Halteres',
+      enName: 'Dumbbell Bulgarian Split Squat',
+      muscle: 'Quadríceps / Glúteos',
+      equipment: 'Halteres',
+      url: 'https://musclewiki.com/exercise/dumbbell-bulgarian-split-squat',
+      defaultRest: 75,
+      tip: 'Tronco firme com leve inclinação à frente, joelho alinhado ao pé e descida controlada.'
+    },
+    {
+      name: 'Afundo Reverso Alternado com Halteres',
+      enName: 'Dumbbell Alternating Reverse Lunge',
+      muscle: 'Glúteos / Quadríceps',
+      equipment: 'Halteres',
+      url: 'https://musclewiki.com/exercise/dumbbell-alternating-reverse-lunge',
+      defaultRest: 75,
+      tip: 'Passo controlado para trás mantendo coluna neutra e empurrando pelo calcanhar da perna da frente.'
+    },
+    {
+      name: 'Face Pull na Polia com Corda',
+      enName: 'Cable Rope Face Pulls',
+      muscle: 'Posterior de Ombro / Postura',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-rope-face-pulls',
+      defaultRest: 60,
+      tip: 'Puxar a corda em direção à testa abrindo os cotovelos e rodando externamente os ombros.'
+    },
+    {
+      name: 'Dead Bug / Inseto Morto',
+      enName: 'Dead Bug',
+      muscle: 'Core / Abdômen',
+      equipment: 'Peso Corporal',
+      url: 'https://musclewiki.com/exercise/dead-bug',
+      defaultRest: 45,
+      tip: 'Lombar suavemente pressionada contra o colchonete ao estender braço e perna opostos.'
+    },
+    {
+      name: 'Pallof Press na Polia',
+      enName: 'Cable Pallof Press',
+      muscle: 'Core / Oblíquos',
+      equipment: 'Cabo / Polia',
+      url: 'https://musclewiki.com/exercise/cable-pallof-press',
+      defaultRest: 45,
+      tip: 'Empurrar o pegador à frente resistindo à rotação do tronco; segurar 2s na extensão.'
+    },
+    {
+      name: 'Perdigueiro / Bird Dog',
+      enName: 'Bird Dog',
+      muscle: 'Estabilidade Lombar / Core',
+      equipment: 'Peso Corporal',
+      url: 'https://musclewiki.com/exercise/bird-dog',
+      defaultRest: 45,
+      tip: 'Estender braço e perna opostos mantendo pelve nivelada e abdômen firme; pausa de 2s.'
+    },
+    {
+      name: 'Ponte de Glúteos no Solo',
+      enName: 'Glute Bridge',
+      muscle: 'Glúteos / Mobilidade',
+      equipment: 'Peso Corporal',
+      url: 'https://musclewiki.com/exercise/glute-bridge',
+      defaultRest: 45,
+      tip: 'Empurrar pelos calcanhares e contrair os glúteos por 2s sem hiperextender a lombar.'
+    },
+    {
+      name: 'Prancha Lateral',
+      enName: 'Side Plank',
+      muscle: 'Oblíquos / Core Lateral',
+      equipment: 'Peso Corporal',
+      url: 'https://musclewiki.com/exercise/side-plank',
+      defaultRest: 45,
+      tip: 'Cotovelo abaixo do ombro, quadril elevado e corpo alinhado durante toda a isometria.'
     }
   ];
 
