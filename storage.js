@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'treinopro_db_v1';
+  const STORAGE_KEY = 'treinopro_db_v2';
   const PROGRESS_PREFIX = 'treinopro_prog_v1_';
   const WEIGHT_PREFIX = 'treinopro_weight_v1_';
 
@@ -114,12 +114,13 @@
     const safe = db && typeof db === 'object' ? db : {};
     const trainer = safe.trainer && typeof safe.trainer === 'object'
       ? {
-          brandName: String(safe.trainer.brandName || 'Personal Treinos'),
-          trainerName: String(safe.trainer.trainerName || 'Professor'),
+          brandName: String(safe.trainer.brandName || 'JHLab Treinos'),
+          trainerName: String(safe.trainer.trainerName || 'Júlio'),
           whatsapp: String(safe.trainer.whatsapp || ''),
-          pin: String(safe.trainer.pin || '')
+          pin: String(safe.trainer.pin || ''),
+          pinHash: String(safe.trainer.pinHash || '')
         }
-      : { brandName: 'Personal Treinos', trainerName: 'Professor', whatsapp: '', pin: '' };
+      : { brandName: 'JHLab Treinos', trainerName: 'Júlio', whatsapp: '', pin: '', pinHash: '' };
 
     const students = Array.isArray(safe.students)
       ? safe.students.filter(s => s && typeof s === 'object').map(normalizeStudent)
@@ -130,389 +131,409 @@
 
   function createSeedData() {
     const today = todayISO();
+    const mkEx = (id, name, muscle, sets, reps, rest, notes, videoUrl, load) => ({
+      id,
+      name,
+      muscle: muscle || '',
+      sets: String(sets || ''),
+      reps: String(reps || ''),
+      load: String(load || ''),
+      rest: Number(rest) || 0,
+      notes: notes || '',
+      videoUrl: videoUrl || '',
+      studentWeight: '',
+      studentWeightUpdatedAt: '',
+      weightHistory: []
+    });
+
     return normalizeDB({
       trainer: {
-        brandName: 'Personal Treinos',
-        trainerName: 'Professor',
+        brandName: 'JHLab Treinos',
+        trainerName: 'Júlio',
         whatsapp: '',
-        pin: ''
+        pin: '',
+        pinHash: ''
       },
       students: [
+        /* ==================== 1. ARTHUR ==================== */
         {
           id: 'stu_arthur',
           slug: 'arthur',
           name: 'Arthur',
           goal: 'Hipertrofia',
-          frequency: '4x por semana',
-          notes: 'Priorizar execução controlada (2s na descida). Aumentar carga apenas quando completar todas as repetições com boa postura.',
+          frequency: '4x/semana (~45 min) + Futebol na Quarta',
+          notes: 'Aquecimento: 5-7 min + 1-2 séries preparatórias no primeiro exercício multiarticular (não contam). RIR 2-3 no tronco e sexta; RIR 3-4 na terça para poupar pernas antes do futebol. Progredir carga (2-5%) somente quando completar o topo da faixa sem dor e com técnica estável. ATENÇÃO ao histórico de fraturas nos braços, perna e tornozelo: suspender ou adaptar qualquer exercício que gere dor ou instabilidade.',
           updatedAt: today,
           workouts: [
             {
-              id: 'w_art_a',
-              label: 'Treino A',
-              focus: 'Peito, Ombros e Tríceps',
+              id: 'w_art_seg',
+              label: 'Segunda - Superior A',
+              focus: 'Peito, costas, ombros e braços • RIR 2-3',
               exercises: [
-                {
-                  id: 'ex_a1',
-                  name: 'Supino Reto com Barra',
-                  muscle: 'Peito',
-                  sets: '4',
-                  reps: '8-10',
-                  load: '30 kg/lado',
-                  rest: 90,
-                  notes: 'Escápulas retraídas e pés firmes no chão.',
-                  videoUrl: 'https://musclewiki.com/exercise/barbell-bench-press',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_a2',
-                  name: 'Supino Inclinado com Halteres',
-                  muscle: 'Peito Superior',
-                  sets: '4',
-                  reps: '10-12',
-                  load: '22 kg',
-                  rest: 75,
-                  notes: 'Banco em 30 graus, alongar bem na descida.',
-                  videoUrl: 'https://musclewiki.com/exercise/dumbbell-incline-bench-press',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_a3',
-                  name: 'Crucifixo na Máquina (Peck Deck)',
-                  muscle: 'Peito',
-                  sets: '3',
-                  reps: '12-15',
-                  load: '45 kg',
-                  rest: 60,
-                  notes: 'Segurar 1 segundo na contração máxima.',
-                  videoUrl: 'https://musclewiki.com/exercise/machine-pec-fly',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_a4',
-                  name: 'Elevação Lateral com Halteres',
-                  muscle: 'Ombro Lateral',
-                  sets: '4',
-                  reps: '12-15',
-                  load: '10 kg',
-                  rest: 60,
-                  notes: 'Cotovelos levemente flexionados, subir até a linha dos ombros.',
-                  videoUrl: 'https://musclewiki.com/exercise/dumbbell-lateral-raise',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_a5',
-                  name: 'Tríceps Pulley com Corda',
-                  muscle: 'Tríceps',
-                  sets: '4',
-                  reps: '10-12',
-                  load: '25 kg',
-                  rest: 60,
-                  notes: 'Abrir a corda no final do movimento sem balançar o tronco.',
-                  videoUrl: 'https://musclewiki.com/exercise/cable-rope-pushdown',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                }
+                mkEx('ex_art_1', 'Supino reto na máquina', 'Peito', '3', '8–12', 90, 'RIR 2-3. Escápulas estáveis; ajustar pegada e amplitude aos braços.', 'https://musclewiki.com/exercise/machine-chest-press'),
+                mkEx('ex_art_2', 'Puxada à frente, pegada neutra', 'Costas', '3', '8–12', 90, 'RIR 2-3. Trazer à região alta do peito, sem balanço.', 'https://musclewiki.com/exercise/neutral-pulldown'),
+                mkEx('ex_art_3', 'Supino inclinado com halteres', 'Peito Superior', '2', '10–12', 75, 'RIR 2-3. Banco inclinado a ~30°; estabilizar escápulas e controlar a descida. Sem dor nos braços.', 'https://musclewiki.com/exercise/dumbbell-incline-bench-press'),
+                mkEx('ex_art_4', 'Remada baixa na polia', 'Costas', '2', '10–12', 75, 'RIR 2-3. Tronco estável; completar amplitude sem compensações.', 'https://musclewiki.com/exercise/machine-seated-cable-row'),
+                mkEx('ex_art_5', 'Elevação lateral', 'Ombros', '2', '12–15', 60, 'RIR 2-3. Halteres leves ou máquina; não elevar à custa de trapézio.', 'https://musclewiki.com/exercise/dumbbell-lateral-raise'),
+                mkEx('ex_art_6', 'Tríceps na corda', 'Tríceps', '2', '10–15', 60, 'RIR 2-3. Cotovelos próximos do tronco; movimento controlado.', 'https://musclewiki.com/exercise/cable-rope-pushdown'),
+                mkEx('ex_art_7', 'Rosca na polia com barra W', 'Bíceps', '2', '10–12', 60, 'RIR 2-3. Não forçar punhos; barra/pegador confortável.', 'https://musclewiki.com/exercise/cable-bar-curl')
               ]
             },
             {
-              id: 'w_art_b',
-              label: 'Treino B',
-              focus: 'Costas e Bíceps',
+              id: 'w_art_ter',
+              label: 'Terça - Inferior A',
+              focus: 'Pernas (volume reduzido antes do futebol) • RIR 3-4',
               exercises: [
-                {
-                  id: 'ex_b1',
-                  name: 'Puxada Frontal Aberta',
-                  muscle: 'Costas',
-                  sets: '4',
-                  reps: '8-12',
-                  load: '55 kg',
-                  rest: 90,
-                  notes: 'Puxar trazendo os cotovelos para baixo, peito aberto.',
-                  videoUrl: 'https://musclewiki.com/exercise/machine-pulldown',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_b2',
-                  name: 'Remada Curvada com Barra',
-                  muscle: 'Costas',
-                  sets: '4',
-                  reps: '8-10',
-                  load: '25 kg/lado',
-                  rest: 90,
-                  notes: 'Coluna neutra e abdômen contraído.',
-                  videoUrl: 'https://musclewiki.com/exercise/barbell-bent-over-row',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_b3',
-                  name: 'Remada Baixa Triângulo',
-                  muscle: 'Dorsais',
-                  sets: '3',
-                  reps: '12',
-                  load: '50 kg',
-                  rest: 75,
-                  notes: 'Evitar jogar o tronco muito para trás.',
-                  videoUrl: 'https://musclewiki.com/exercise/machine-seated-cable-row',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_b4',
-                  name: 'Rosca Direta Barra W',
-                  muscle: 'Bíceps',
-                  sets: '4',
-                  reps: '10-12',
-                  load: '12 kg/lado',
-                  rest: 60,
-                  notes: 'Cotovelos fixos ao lado do corpo.',
-                  videoUrl: 'https://musclewiki.com/exercise/barbell-curl',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_b5',
-                  name: 'Rosca Martelo com Halteres',
-                  muscle: 'Bíceps / Antebraço',
-                  sets: '3',
-                  reps: '12',
-                  load: '14 kg',
-                  rest: 60,
-                  notes: 'Execução alternada e controlada.',
-                  videoUrl: 'https://musclewiki.com/exercise/dumbbell-hammer-curl',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                }
+                mkEx('ex_art_8', 'Leg press 45°', 'Quadríceps', '2', '10–12', 90, 'RIR 3-4. Amplitude sem dor, calcanhares apoiados, sem bloquear joelhos.', 'https://musclewiki.com/exercise/machine-leg-press'),
+                mkEx('ex_art_9', 'Cadeira extensora', 'Quadríceps', '2', '12–15', 75, 'RIR 3. Movimento controlado, sem repetições forçadas.', 'https://musclewiki.com/exercise/machine-leg-extension'),
+                mkEx('ex_art_10', 'Flexora em pé na máquina', 'Posterior de Coxa', '2', '10–12', 75, 'RIR 3. Execução unilateral com apoio estável, sem balanço; manter esforço moderado antes do futebol.', 'https://musclewiki.com/exercise/machine-standing-hamstring-curl'),
+                mkEx('ex_art_11', 'Elevação pélvica na máquina', 'Glúteos', '2', '10–12', 75, 'RIR 3. Elevar quadril sem hiperestender lombar.', 'https://musclewiki.com/exercise/machine-hip-thrust'),
+                mkEx('ex_art_12', 'Panturrilha sentada', 'Panturrilha', '2', '12–15', 60, 'RIR 3. Amplitude confortável, especialmente no tornozelo lesionado.', 'https://musclewiki.com/exercise/machine-seated-calf-raises')
               ]
             },
             {
-              id: 'w_art_c',
-              label: 'Treino C',
-              focus: 'Pernas Completo e Abdômen',
+              id: 'w_art_qui',
+              label: 'Quinta - Superior B',
+              focus: 'Costas, peito, ombros e braços • RIR 2-3',
               exercises: [
-                {
-                  id: 'ex_c1',
-                  name: 'Agachamento Livre',
-                  muscle: 'Quadríceps / Glúteos',
-                  sets: '4',
-                  reps: '8-10',
-                  load: '35 kg/lado',
-                  rest: 120,
-                  notes: 'Descer até quebrar a paralela mantendo joelhos alinhados.',
-                  videoUrl: 'https://musclewiki.com/exercise/barbell-squat',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_c2',
-                  name: 'Leg Press 45°',
-                  muscle: 'Quadríceps',
-                  sets: '4',
-                  reps: '10-12',
-                  load: '160 kg',
-                  rest: 90,
-                  notes: 'Não estender completamente os joelhos no topo.',
-                  videoUrl: 'https://musclewiki.com/exercise/machine-leg-press',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_c3',
-                  name: 'Mesa Flexora',
-                  muscle: 'Posterior de Coxa',
-                  sets: '4',
-                  reps: '12',
-                  load: '40 kg',
-                  rest: 75,
-                  notes: 'Quadril colado no banco durante toda a execução.',
-                  videoUrl: 'https://musclewiki.com/exercise/machine-hamstring-curl',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_c4',
-                  name: 'Panturrilha em Pé na Máquina',
-                  muscle: 'Panturrilha',
-                  sets: '4',
-                  reps: '15-20',
-                  load: '50 kg',
-                  rest: 45,
-                  notes: 'Pausa de 1s no alongamento e 1s no pico.',
-                  videoUrl: 'https://musclewiki.com/exercise/machine-standing-calf-raises',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_c5',
-                  name: 'Prancha Isométrica',
-                  muscle: 'Core',
-                  sets: '3',
-                  reps: '45s',
-                  load: 'Peso corporal',
-                  rest: 45,
-                  notes: 'Manter quadril alinhado e glúteos contraídos.',
-                  videoUrl: 'https://musclewiki.com/exercise/forearm-plank',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                }
+                mkEx('ex_art_13', 'Remada articulada com apoio', 'Costas', '3', '8–12', 90, 'RIR 2-3. Preferir apoio torácico e pegada que não cause dor.', 'https://musclewiki.com/exercise/machine-plate-loaded-row'),
+                mkEx('ex_art_14', 'Supino inclinado com halteres', 'Peito Superior', '3', '8–12', 90, 'RIR 2-3. Banco inclinado a ~30°; controlar descida e usar halteres com pegada confortável.', 'https://musclewiki.com/exercise/dumbbell-incline-bench-press'),
+                mkEx('ex_art_15', 'Puxada à frente, pegada neutra', 'Costas', '2', '10–12', 75, 'RIR 2-3. Conduzir cotovelos para baixo e manter ombros estáveis.', 'https://musclewiki.com/exercise/neutral-pulldown'),
+                mkEx('ex_art_16', 'Crucifixo na máquina (peck deck)', 'Peito', '2', '12–15', 60, 'RIR 2-3. Não ultrapassar amplitude confortável dos ombros.', 'https://musclewiki.com/exercise/machine-pec-fly'),
+                mkEx('ex_art_17', 'Desenvolvimento de ombros máquina', 'Ombros', '2', '10–12', 75, 'RIR 2-3. Somente se houver amplitude sem dor; alternativa elevação lateral.', 'https://musclewiki.com/exercise/machine-overhand-overhead-press'),
+                mkEx('ex_art_18', 'Rosca martelo na polia', 'Bíceps / Antebraço', '2', '10–12', 60, 'RIR 2-3. Pegada neutra; evitar compensar com tronco.', 'https://musclewiki.com/exercise/cable-rope-hammer-curl'),
+                mkEx('ex_art_19', 'Tríceps na corda', 'Tríceps', '2', '10–12', 60, 'RIR 2-3. Cotovelos junto ao tronco; extensão controlada, sem compensar ombros.', 'https://musclewiki.com/exercise/cable-rope-pushdown')
+              ]
+            },
+            {
+              id: 'w_art_sex',
+              label: 'Sexta - Inferior B',
+              focus: 'Pernas (principal sessão) + Core • RIR 2-3',
+              exercises: [
+                mkEx('ex_art_20', 'Agachamento no hack', 'Quadríceps', '3', '8–12', 105, 'RIR 2-3. Descanso 90-120s. Checar tornozelo e joelho; alternativa leg press com amplitude confortável.', 'https://musclewiki.com/exercise/machine-hack-squat'),
+                mkEx('ex_art_21', 'Flexora em pé na máquina', 'Posterior de Coxa', '3', '10–12', 75, 'RIR 2-3. Execução unilateral com apoio estável; controlar retorno e evitar compensações.', 'https://musclewiki.com/exercise/machine-standing-hamstring-curl'),
+                mkEx('ex_art_22', 'Leg press unilateral', 'Quadríceps / Glúteos', '2', '10–12/lado', 75, 'RIR 2-3. Mesma amplitude para ambos os lados; sem inclinar a pelve.', 'https://musclewiki.com/exercise/machine-single-leg-leg-press'),
+                mkEx('ex_art_23', 'Panturrilha na máquina', 'Panturrilha', '2', '12–15', 60, 'RIR 2-3. Usar suporte estável; não forçar amplitude ou treinar com instabilidade.', 'https://musclewiki.com/exercise/machine-standing-calf-raises'),
+                mkEx('ex_art_24', 'Prancha', 'Core', '2', '30–45 s', 45, 'RIR 3. Abdômen firme, sem afundar a lombar; progredir pelo controle.', 'https://musclewiki.com/exercise/forearm-plank')
               ]
             }
           ]
         },
+
+        /* ==================== 2. AMANDA ==================== */
         {
           id: 'stu_amanda',
           slug: 'amanda',
           name: 'Amanda',
-          goal: 'Definição e Fortalecimento',
-          frequency: '3x por semana',
-          notes: 'Foco em amplitude de movimento e controle respiratório. Realizar 5 min de mobilidade de quadril antes dos treinos de inferiores.',
+          goal: 'Hipertrofia e Definição',
+          frequency: '5x/semana + Core 3x/semana',
+          notes: 'Foco na execução e amplitude em todos os treinos. Realizar aquecimento com 50% da carga no primeiro exercício de cada dia (não conta nas séries efetivas). Core: fazer 3 vezes na semana.',
           updatedAt: today,
           workouts: [
             {
-              id: 'w_ama_a',
-              label: 'Treino A',
-              focus: 'Inferiores (Glúteos e Posterior)',
+              id: 'w_ama_seg',
+              label: 'Segunda',
+              focus: 'Inferiores (Posterior e Glúteos)',
               exercises: [
-                {
-                  id: 'ex_am1',
-                  name: 'Elevação Pélvica com Barra',
-                  muscle: 'Glúteos',
-                  sets: '4',
-                  reps: '10-12',
-                  load: '40 kg',
-                  rest: 90,
-                  notes: 'Queixo próximo ao peito e pausa de 2s no topo.',
-                  videoUrl: 'https://musclewiki.com/exercise/barbell-hip-thrust',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_am2',
-                  name: 'Stiff com Halteres',
-                  muscle: 'Posterior / Glúteos',
-                  sets: '4',
-                  reps: '10-12',
-                  load: '16 kg',
-                  rest: 75,
-                  notes: 'Halteres rentes às pernas, coluna sempre alinhada.',
-                  videoUrl: 'https://musclewiki.com/exercise/dumbbell-romanian-deadlift',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_am3',
-                  name: 'Cadeira Abdutora',
-                  muscle: 'Glúteo Médio',
-                  sets: '4',
-                  reps: '15',
-                  load: '45 kg',
-                  rest: 60,
-                  notes: 'Tronco levemente inclinado à frente.',
-                  videoUrl: 'https://musclewiki.com/exercise/machine-hip-abduction',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_am4',
-                  name: 'Cadeira Flexora',
-                  muscle: 'Posterior de Coxa',
-                  sets: '3',
-                  reps: '12-15',
-                  load: '35 kg',
-                  rest: 60,
-                  notes: 'Retorno lento em 3 segundos.',
-                  videoUrl: 'https://musclewiki.com/exercise/machine-seated-leg-curl',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                }
+                mkEx('ex_ama_1', 'Agachamento máquina', 'Quadríceps / Glúteos', '4', '10 a 12', 90, 'Aquecimento 50% da carga (não conta).', 'https://www.youtube.com/shorts/UWZmBM6iFXA'),
+                mkEx('ex_ama_2', 'Stiff', 'Posterior / Glúteos', '4', '10 a 12', 60, '', 'https://www.youtube.com/shorts/w0bT2qDWJmw'),
+                mkEx('ex_ama_3', 'Leg press horizontal uni.', 'Quadríceps / Glúteos', '4', '10 a 12', 90, '', 'https://www.youtube.com/shorts/yC6S4CAiceI'),
+                mkEx('ex_ama_4', 'Flexora em pé uni.', 'Posterior de Coxa', '4', '10 a 12', 60, 'Descansar 30 segundos entre os lados.', 'https://www.youtube.com/shorts/V_De1Y4codY'),
+                mkEx('ex_ama_5', 'Cadeira flexora', 'Posterior de Coxa', '4', '12 a 15', 90, '', 'https://www.youtube.com/shorts/vWqi5uAnEu4'),
+                mkEx('ex_ama_6', 'Abdutora articulada', 'Glúteo Médio', '4', '10 a 12', 90, '', 'https://www.youtube.com/shorts/uXsHFdEiMH8')
               ]
             },
             {
-              id: 'w_ama_b',
-              label: 'Treino B',
-              focus: 'Superiores e Core',
+              id: 'w_ama_ter',
+              label: 'Terça',
+              focus: 'Costas e Bíceps',
               exercises: [
-                {
-                  id: 'ex_am5',
-                  name: 'Puxada Frente Pegada Neutra',
-                  muscle: 'Costas',
-                  sets: '3',
-                  reps: '12',
-                  load: '30 kg',
-                  rest: 60,
-                  notes: 'Focar em fechar as escápulas.',
-                  videoUrl: 'https://musclewiki.com/exercise/machine-pulldown',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_am6',
-                  name: 'Remada Unilateral com Halter',
-                  muscle: 'Costas',
-                  sets: '3',
-                  reps: '12 cada lado',
-                  load: '12 kg',
-                  rest: 60,
-                  notes: 'Trazer o halter em direção ao quadril.',
-                  videoUrl: 'https://musclewiki.com/exercise/dumbbell-row-unilateral',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_am7',
-                  name: 'Desenvolvimento com Halteres Sentada',
-                  muscle: 'Ombros',
-                  sets: '3',
-                  reps: '12',
-                  load: '8 kg',
-                  rest: 60,
-                  notes: 'Não arquear a lombar.',
-                  videoUrl: 'https://musclewiki.com/exercise/dumbbell-seated-overhead-press',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                },
-                {
-                  id: 'ex_am8',
-                  name: 'Abdominal Infra no Solo',
-                  muscle: 'Abdômen',
-                  sets: '3',
-                  reps: '15',
-                  load: 'Peso corporal',
-                  rest: 45,
-                  notes: 'Manter a lombar apoiada no colchonete.',
-                  videoUrl: 'https://musclewiki.com/pt-br/directory',
-                  studentWeight: '',
-                  studentWeightUpdatedAt: '',
-                  weightHistory: []
-                }
+                mkEx('ex_ama_7', 'Pulley frente pegada anatômica', 'Costas', '4', '10 a 12', 90, 'Aquecimento 50% da carga (não conta).', 'https://www.youtube.com/shorts/Oi1IXfh_UXo'),
+                mkEx('ex_ama_8', 'Remada curvada máquina', 'Costas', '4', '10 a 12', 90, '', 'https://www.youtube.com/shorts/Mn6_dHO1ysM'),
+                mkEx('ex_ama_9', 'Remada máquina neutra', 'Costas', '4', '10 a 12', 90, '', 'https://www.youtube.com/shorts/Sq7rWvJtzDY'),
+                mkEx('ex_ama_10', 'Voador inverso', 'Posterior de Ombro', '4', '12 a 15', 60, '', 'https://www.youtube.com/shorts/K5T1YBbKEXI'),
+                mkEx('ex_ama_11', 'Rosca martelo corda', 'Bíceps', '4', '10 a 12', 60, '', 'https://www.youtube.com/shorts/Z2u_WTbDlVc'),
+                mkEx('ex_ama_12', 'Rosca direta barra W', 'Bíceps', '4', '10 a 15', 60, '', 'https://www.youtube.com/shorts/o6_vYIbPukI')
+              ]
+            },
+            {
+              id: 'w_ama_qua',
+              label: 'Quarta',
+              focus: 'Inferiores (Quadríceps e Panturrilha)',
+              exercises: [
+                mkEx('ex_ama_13', 'Banco Extensor', 'Quadríceps', '4', '12 a 15', 60, 'Aquecimento 50% da carga (não conta).', 'https://www.youtube.com/shorts/4fuLQhQD_X4'),
+                mkEx('ex_ama_14', 'Agachamento pêndulo', 'Quadríceps', '4', '10 a 12', 90, '', 'https://www.youtube.com/shorts/JOWlDOtl5Fc'),
+                mkEx('ex_ama_15', 'Leg press 45°', 'Quadríceps', '4', '10 a 12', 90, '', 'https://www.youtube.com/shorts/e9wrvK3kcQs'),
+                mkEx('ex_ama_16', 'Agachamento sumô máquina', 'Quadríceps / Adutores', '4', '10 a 12', 90, '', 'https://www.youtube.com/watch?v=gRHzvySUYXM'),
+                mkEx('ex_ama_17', 'Panturrilha máquina', 'Panturrilha', '4', '10 a 15', 60, '', 'https://www.youtube.com/shorts/ZmDiJvXx344'),
+                mkEx('ex_ama_18', 'Banco adutor', 'Adutores', '4', '12 a 15', 60, '', 'https://www.youtube.com/shorts/aK7Xo_CqaV8')
+              ]
+            },
+            {
+              id: 'w_ama_qui',
+              label: 'Quinta',
+              focus: 'Peito, Ombros e Tríceps',
+              exercises: [
+                mkEx('ex_ama_19', 'Crucifixo máquina', 'Peito', '4', '10 a 12', 60, 'Aquecimento 50% da carga (não conta).', 'https://www.youtube.com/shorts/CcZtaPI9YEE'),
+                mkEx('ex_ama_20', 'Tríceps corda polia', 'Tríceps', '4', '10 a 12', 60, '', 'https://www.youtube.com/shorts/MMc0xPdeuZI'),
+                mkEx('ex_ama_21', 'Tríceps francês', 'Tríceps', '4', '10 a 12', 60, '', 'https://www.youtube.com/shorts/mfXokM_VnMY'),
+                mkEx('ex_ama_22', 'Desenvolvimento máquina', 'Ombros', '4', '10 a 12', 60, '', 'https://www.youtube.com/shorts/JS7xFArLUo0'),
+                mkEx('ex_ama_23', 'Elevação lateral', 'Ombros', '4', '10 a 12', 60, '', 'https://www.youtube.com/shorts/LKflJ7S7WfI')
+              ]
+            },
+            {
+              id: 'w_ama_sex',
+              label: 'Sexta',
+              focus: 'Glúteos e Posterior',
+              exercises: [
+                mkEx('ex_ama_24', 'RDL', 'Posterior / Glúteos', '4', '8 a 12', 90, 'Aquecimento 50% da carga (não conta).', 'https://www.youtube.com/shorts/vnEANU7BqqY'),
+                mkEx('ex_ama_25', 'Mesa flexora', 'Posterior de Coxa', '4', '10 a 12', 90, 'Manter 1s no pico de contração.', 'https://www.youtube.com/shorts/IRz4e6uYAGU'),
+                mkEx('ex_ama_26', 'Abdutora em pé', 'Glúteo Médio', '4', '10 a 12', 90, '', 'https://www.youtube.com/shorts/2FxSXz8SUOI'),
+                mkEx('ex_ama_27', 'Coice máquina', 'Glúteos', '4', '10 a 12', 90, '', ''),
+                mkEx('ex_ama_28', 'Elevação pélvica máquina', 'Glúteos', '4', '10 a 12', 90, '', 'https://www.youtube.com/watch?v=DnHjZpt76NU')
+              ]
+            },
+            {
+              id: 'w_ama_core',
+              label: 'Core (3x/sem)',
+              focus: 'Abdômen e Estabilização • 3 vezes na semana',
+              exercises: [
+                mkEx('ex_ama_29', 'Abdominal supra máquina', 'Abdômen', '4', '12 a 15', 90, '', 'https://www.youtube.com/shorts/D9nvaeELxb0'),
+                mkEx('ex_ama_30', 'Abdominal infra com caneleira', 'Abdômen Infra', '4', '10 a 15', 90, '', 'https://www.youtube.com/shorts/neYQzepIfFE'),
+                mkEx('ex_ama_31', 'Abdominal bicicleta', 'Oblíquos / Core', '4', 'MAX.', 60, '', 'https://www.youtube.com/shorts/zCaXnBA83Y0'),
+                mkEx('ex_ama_32', 'Vacuum', 'Transverso Abdominal', '3', 'Controlado', 60, '3 vezes na semana.', '')
+              ]
+            }
+          ]
+        },
+
+        /* ==================== 3. JOÃO VITOR ==================== */
+        {
+          id: 'stu_joaovitor',
+          slug: 'joao-vitor',
+          name: 'João Vitor',
+          goal: 'Emagrecimento com manutenção de força e massa muscular',
+          frequency: '5x/semana (ABCDE) + Boxe Seg/Qua/Sex',
+          notes: 'RIR (Repetições na Reserva): ex. RIR 2 = parar estimando ainda conseguir mais 2 reps com boa técnica. Aquecimento: 5-8 min leves + 1-3 séries progressivas nos primeiros multiarticulares. ALERTA JOELHO ESQUERDO: flexão restrita a ≤90° (material de fixação) — NÃO forçar amplitude. Observar também histórico de ligamento e fratura no pé. Dias de boxe (seg/qua/sex): evitar HIIT extra.',
+          updatedAt: today,
+          workouts: [
+            {
+              id: 'w_jv_a',
+              label: 'A - Segunda',
+              focus: 'Superiores',
+              exercises: [
+                mkEx('ex_jv_1', 'Supino 30° com halteres', 'Peito Superior', '3', '6–10', 120, 'RIR 2; 1–2 séries de aquecimento.', 'https://www.youtube.com/watch?v=wX7htxoTerY'),
+                mkEx('ex_jv_2', 'Remada articulada', 'Costas', '3', '8–12', 105, 'RIR 1–2; controlar a volta.', 'https://www.youtube.com/shorts/ysPmxFgoxy4'),
+                mkEx('ex_jv_3', 'Supino reto com halter/barra', 'Peito', '3', '8–12', 90, '', 'https://youtube.com/shorts/mvu9lOQ1sHg'),
+                mkEx('ex_jv_4', 'Pulley frente pronada', 'Costas', '3', '8–12', 90, 'Priorizar amplitude confortável.', 'https://www.youtube.com/shorts/wmG3Z7ekpVM'),
+                mkEx('ex_jv_5', 'Elevação lateral', 'Ombros', '3', '12–15', 60, 'RIR 1–2; sem balançar o tronco.', 'https://www.youtube.com/shorts/LKflJ7S7WfI')
+              ]
+            },
+            {
+              id: 'w_jv_b',
+              label: 'B - Terça',
+              focus: 'Inferiores (Quadríceps)',
+              exercises: [
+                mkEx('ex_jv_6', 'Agachamento', 'Quadríceps', '3', '8–10', 120, 'Respeitar limite de flexão ≤90° no joelho esquerdo.', 'https://www.youtube.com/shorts/8pjN_4fkxgU'),
+                mkEx('ex_jv_7', 'Leg press 45°', 'Quadríceps', '3', '10–12', 120, 'Executar somente dentro da amplitude segura e liberada.', 'https://www.youtube.com/shorts/e9wrvK3kcQs'),
+                mkEx('ex_jv_8', 'Banco extensor', 'Quadríceps', '3', '10–15', 90, 'Respeitar conforto articular do joelho.', 'https://www.youtube.com/shorts/4fuLQhQD_X4'),
+                mkEx('ex_jv_9', 'Panturrilha sóleo', 'Panturrilha', '3', '12–15', 75, 'Observar tolerância do pé.', 'https://www.youtube.com/shorts/VsFkpRULNwg'),
+                mkEx('ex_jv_10', 'Panturrilha no leg horizontal', 'Panturrilha', '2', '12–15', 75, '', 'https://www.youtube.com/shorts/_DGnqYwb-Ro')
+              ]
+            },
+            {
+              id: 'w_jv_c',
+              label: 'C - Quarta',
+              focus: 'Costas e Braços',
+              exercises: [
+                mkEx('ex_jv_11', 'Pulley frente pronada aberta', 'Costas', '3', '8–12', 90, 'RIR 1–2.', 'https://www.youtube.com/shorts/wmG3Z7ekpVM'),
+                mkEx('ex_jv_12', 'Remada baixa neutra', 'Costas', '3', '8–12', 90, 'Manter coluna e tronco estáveis.', 'https://www.youtube.com/shorts/ZWEsI23La34'),
+                mkEx('ex_jv_13', 'Rosca direta com halteres', 'Bíceps', '3', '8–12', 75, 'Evitar impulso; RIR 1–2.', 'https://www.youtube.com/watch?v=s1vf8LEPpDA'),
+                mkEx('ex_jv_14', 'Tríceps corda', 'Tríceps', '3', '10–12', 75, 'Cotovelo estável; RIR 1–2.', 'https://www.youtube.com/shorts/rhC2dgBnRRQ'),
+                mkEx('ex_jv_15', 'Rosca martelo alternada', 'Bíceps / Antebraço', '2', '10–12', 60, '', 'https://www.youtube.com/shorts/W6npaNDw9cw')
+              ]
+            },
+            {
+              id: 'w_jv_d',
+              label: 'D - Quinta',
+              focus: 'Posteriores e Glúteos',
+              exercises: [
+                mkEx('ex_jv_16', 'Stiff', 'Posterior / Glúteos', '3', '8–10', 120, 'RIR 2; dobrar o quadril sem forçar a flexão do joelho.', 'https://www.youtube.com/shorts/w0bT2qDWJmw'),
+                mkEx('ex_jv_17', 'Mesa flexora', 'Posterior de Coxa', '3', '10–12', 90, 'Respeitar amplitude confortável do joelho.', 'https://www.youtube.com/shorts/PcTCUdxywHo'),
+                mkEx('ex_jv_18', 'Elevação pélvica', 'Glúteos', '3', '8–12', 105, '', 'https://www.youtube.com/watch?v=nwkXOSKGnQQ'),
+                mkEx('ex_jv_19', 'Banco extensor', 'Quadríceps', '2', '12–15', 90, '', 'https://www.youtube.com/shorts/4fuLQhQD_X4'),
+                mkEx('ex_jv_20', 'Panturrilha sóleo', 'Panturrilha', '2', '12–15', 75, '', 'https://www.youtube.com/shorts/VsFkpRULNwg')
+              ]
+            },
+            {
+              id: 'w_jv_e',
+              label: 'E - Sexta',
+              focus: 'Peito, Ombro e Braços',
+              exercises: [
+                mkEx('ex_jv_21', 'Supino reto com halteres', 'Peito', '3', '8–12', 90, 'RIR 1–2; aquecer antes do primeiro exercício.', 'https://youtube.com/shorts/mvu9lOQ1sHg'),
+                mkEx('ex_jv_22', 'Crucifixo voador', 'Peito', '3', '10–12', 75, 'Controlar o movimento.', 'https://youtube.com/shorts/PThGpv4RCmM'),
+                mkEx('ex_jv_23', 'Desenvolvimento com halteres', 'Ombros', '2', '8–12', 90, '', 'https://www.youtube.com/shorts/DFXtzdXN_iY'),
+                mkEx('ex_jv_24', 'Elevação lateral', 'Ombros', '3', '12–15', 60, 'RIR 1–2; movimento controlado.', 'https://www.youtube.com/shorts/LKflJ7S7WfI'),
+                mkEx('ex_jv_25', 'Rosca Scott máquina', 'Bíceps', '2', '10–12', 75, 'Evitar esticar com tranco.', 'https://www.youtube.com/shorts/Qj_3PXulKpM'),
+                mkEx('ex_jv_26', 'Tríceps francês corda', 'Tríceps', '2', '10–12', 75, 'Execução controlada; sem falha forçada.', 'https://www.youtube.com/shorts/2OymsPc-9Tw')
+              ]
+            },
+            {
+              id: 'w_jv_abs',
+              label: 'Abdominais (2x/sem)',
+              focus: 'Core • Fazer 2×/semana (ex.: terça e quinta)',
+              exercises: [
+                mkEx('ex_jv_27', 'Abdominal supra', 'Abdômen', '2', '12–15', 60, 'Executar em controle, sem tração no pescoço.', 'https://www.youtube.com/shorts/MKq4WH-eBAQ'),
+                mkEx('ex_jv_28', 'Abdominal infra', 'Abdômen Infra', '2', '10–15', 60, 'Não ultrapassar a flexão permitida do joelho.', 'https://www.youtube.com/shorts/Oe5fPcd6K0Q'),
+                mkEx('ex_jv_29', 'Prancha abdominal', 'Core', '2', '30–45 s', 60, 'Manter quadril e tronco alinhados.', 'https://www.youtube.com/watch?v=qNRqGqESAWU')
+              ]
+            }
+          ]
+        },
+
+        /* ==================== 4. JÚLIO ==================== */
+        {
+          id: 'stu_julio',
+          slug: 'julio',
+          name: 'Júlio',
+          goal: 'Hipertrofia • Bloco Inicial 4 Semanas (foco braços e abdômen)',
+          frequency: '5 dias fixos/semana (45–60 min • 73 séries)',
+          notes: 'Sem. 1–2: 2–3 RIR. Sem. 3–4: 1–2 RIR se a recuperação estiver boa. Faça séries progressivas de aquecimento antes do primeiro exercício pesado (não contam). Aumente a carga gradualmente apenas quando alcançar o topo da faixa em todas as séries com boa execução. Sem obrigação de falha, drop sets ou rest-pause neste bloco.',
+          updatedAt: today,
+          workouts: [
+            {
+              id: 'w_jul_a',
+              label: 'A - Segunda',
+              focus: 'Superiores I • Peito e braços (13 séries)',
+              exercises: [
+                mkEx('ex_jul_1', 'Supino inclinado com halteres', 'Peito Superior', '3', '6–10', 150, 'Descanso 2–3 min. Banco inclinado; substitui o Smith para evitar troca de andar.', 'https://musclewiki.com/exercise/dumbbell-incline-bench-press'),
+                mkEx('ex_jul_2', 'Crucifixo no peck deck', 'Peito', '3', '10–15', 90, 'Amplitude confortável e controle da fase excêntrica.', 'https://musclewiki.com/exercise/machine-pec-fly'),
+                mkEx('ex_jul_3', 'Remada articulada com apoio', 'Costas', '3', '8–12', 120, 'Evite impulsionar o tronco.', 'https://musclewiki.com/exercise/machine-plate-loaded-row'),
+                mkEx('ex_jul_4', 'Tríceps corda', 'Tríceps', '2', '10–15', 75, 'Cotovelos estáveis; extensão completa sem compensação.', 'https://musclewiki.com/exercise/cable-rope-pushdown'),
+                mkEx('ex_jul_5', 'Rosca direta barra W', 'Bíceps', '2', '8–12', 75, 'Evite balançar o corpo.', 'https://musclewiki.com/exercise/barbell-curl')
+              ]
+            },
+            {
+              id: 'w_jul_b',
+              label: 'B - Terça',
+              focus: 'Inferiores I • Quadríceps + abdômen (15 séries)',
+              exercises: [
+                mkEx('ex_jul_6', 'Agachamento Hack', 'Quadríceps', '3', '6–10', 150, 'Descanso 2–3 min. Aquecimento progressivo; amplitude confortável.', 'https://musclewiki.com/exercise/machine-hack-squat'),
+                mkEx('ex_jul_7', 'Leg press 45°', 'Quadríceps', '2', '10–12', 120, 'Controle a descida; não retire o quadril do banco.', 'https://musclewiki.com/exercise/machine-leg-press'),
+                mkEx('ex_jul_8', 'Cadeira extensora', 'Quadríceps', '2', '12–15', 90, 'Movimento controlado, sem impulsos.', 'https://musclewiki.com/exercise/machine-leg-extension'),
+                mkEx('ex_jul_9', 'Mesa flexora', 'Posterior de Coxa', '3', '10–15', 90, 'Controle excêntrico e quadril estável.', 'https://musclewiki.com/exercise/machine-hamstring-curl'),
+                mkEx('ex_jul_10', 'Panturrilha em pé', 'Panturrilha', '3', '10–15', 75, 'Amplitude confortável, sem quicar.', 'https://musclewiki.com/exercise/machine-standing-calf-raises'),
+                mkEx('ex_jul_11', 'Abdominal na máquina', 'Abdômen', '2', '10–15', 60, 'Priorize flexão do tronco, sem tracionar com braços.', 'https://musclewiki.com/pt-br/directory')
+              ]
+            },
+            {
+              id: 'w_jul_c',
+              label: 'C - Quarta',
+              focus: 'Superiores II • Costas e ombros (16 séries)',
+              exercises: [
+                mkEx('ex_jul_12', 'Puxada alta pronada', 'Costas', '3', '8–12', 120, 'Deixe escápulas se moverem de forma controlada.', 'https://musclewiki.com/exercise/machine-pulldown'),
+                mkEx('ex_jul_13', 'Remada unilateral com halter', 'Costas', '2', '8–12', 120, 'Execute igualmente em ambos os lados.', 'https://musclewiki.com/exercise/dumbbell-row-unilateral'),
+                mkEx('ex_jul_14', 'Supino reto na máquina', 'Peito', '2', '8–12', 120, 'Amplitude confortável, sem perder a estabilidade.', 'https://musclewiki.com/exercise/machine-chest-press'),
+                mkEx('ex_jul_15', 'Elevação lateral com halteres', 'Ombro Lateral', '3', '12–20', 75, 'Sem balanço, mantenha controle do movimento.', 'https://musclewiki.com/exercise/dumbbell-lateral-raise'),
+                mkEx('ex_jul_16', 'Crucifixo inverso', 'Posterior de Ombro', '2', '12–15', 75, 'Foque deltoide posterior; evite elevar os ombros.', 'https://musclewiki.com/pt-br/directory'),
+                mkEx('ex_jul_17', 'Rosca Scott', 'Bíceps', '2', '8–12', 90, 'Não relaxe bruscamente no final da descida.', 'https://musclewiki.com/pt-br/directory'),
+                mkEx('ex_jul_18', 'Tríceps francês na polia', 'Tríceps', '2', '10–15', 75, 'Mantenha cotovelos estáveis.', 'https://musclewiki.com/pt-br/directory')
+              ]
+            },
+            {
+              id: 'w_jul_d',
+              label: 'D - Quinta',
+              focus: 'Inferiores II • Posteriores, glúteos e abdômen (15 séries)',
+              exercises: [
+                mkEx('ex_jul_19', 'Stiff com barra', 'Posterior / Glúteos', '3', '6–10', 150, 'Descanso 2–3 min. Priorize movimento de quadril e coluna neutra.', 'https://musclewiki.com/exercise/dumbbell-romanian-deadlift'),
+                mkEx('ex_jul_20', 'Cadeira flexora sentada', 'Posterior de Coxa', '3', '8–12', 90, 'Amplitude controlada, sem perder contato com banco.', 'https://musclewiki.com/exercise/machine-seated-leg-curl'),
+                mkEx('ex_jul_21', 'Leg press 45°', 'Quadríceps', '2', '10–12', 120, 'Foco em execução consistente; sem precisar ir à falha.', 'https://musclewiki.com/exercise/machine-leg-press'),
+                mkEx('ex_jul_22', 'Elevação pélvica', 'Glúteos', '2', '8–12', 120, 'Evite hiperextender a lombar no topo.', 'https://musclewiki.com/exercise/barbell-hip-thrust'),
+                mkEx('ex_jul_23', 'Panturrilha sentada', 'Panturrilha', '3', '10–15', 75, 'Controle o início e o final da repetição.', 'https://musclewiki.com/exercise/machine-seated-calf-raises'),
+                mkEx('ex_jul_24', 'Elevação de joelhos', 'Abdômen', '2', '10–15', 60, 'Não balance; controle a pelve.', 'https://musclewiki.com/pt-br/directory')
+              ]
+            },
+            {
+              id: 'w_jul_e',
+              label: 'E - Sexta',
+              focus: 'Superiores III • Braços em destaque (14 séries)',
+              exercises: [
+                mkEx('ex_jul_25', 'Supino máquina convergente', 'Peito', '2', '8–12', 120, 'Contração controlada, sem perder a posição.', 'https://musclewiki.com/exercise/machine-chest-press'),
+                mkEx('ex_jul_26', 'Remada baixa com triângulo', 'Costas', '2', '8–12', 120, 'Tronco estável; cotovelos próximos ao corpo.', 'https://musclewiki.com/exercise/machine-seated-cable-row'),
+                mkEx('ex_jul_27', 'Rosca inclinada com halteres', 'Bíceps', '3', '8–12', 90, 'Evite mover os ombros para ajudar a subida.', 'https://musclewiki.com/pt-br/directory'),
+                mkEx('ex_jul_28', 'Tríceps barra reta na polia', 'Tríceps', '3', '8–12', 90, 'Punhos alinhados e cotovelos estáveis.', 'https://musclewiki.com/exercise/cable-rope-pushdown'),
+                mkEx('ex_jul_29', 'Elevação lateral na polia', 'Ombro Lateral', '2', '12–20', 75, 'Movimento controlado, sem impulso.', 'https://musclewiki.com/exercise/dumbbell-lateral-raise'),
+                mkEx('ex_jul_30', 'Abdominal na polia', 'Abdômen', '2', '10–15', 60, 'Flexione o tronco, não apenas os quadris.', 'https://musclewiki.com/pt-br/directory')
+              ]
+            }
+          ]
+        },
+
+        /* ==================== 5. JHONATA ==================== */
+        {
+          id: 'stu_jhonata',
+          slug: 'jhonata',
+          name: 'Jhonata',
+          goal: 'Hipertrofia',
+          frequency: 'Divisão A / B / C1 / C2',
+          notes: 'Priorizar execução controlada e amplitude completa. Anotar a carga utilizada em cada exercício para acompanhar sua evolução semana a semana.',
+          updatedAt: today,
+          workouts: [
+            {
+              id: 'w_jho_a',
+              label: 'Ficha A',
+              focus: 'Peito, Ombros e Tríceps',
+              exercises: [
+                mkEx('ex_jho_1', 'Supino inclinado 30° com halteres', 'Peito Superior', '4', '8 a 10', 90, '', 'https://musclewiki.com/exercise/dumbbell-incline-bench-press'),
+                mkEx('ex_jho_2', 'Supino reto com halteres', 'Peito', '3', '8 a 12', 90, '', 'https://musclewiki.com/exercise/barbell-bench-press'),
+                mkEx('ex_jho_3', 'Crucifixo inclinado 30°', 'Peito Superior', '3', '10 a 15', 75, '', 'https://musclewiki.com/exercise/machine-pec-fly'),
+                mkEx('ex_jho_4', 'Voador', 'Peito', '3', '10 a 15', 60, '', 'https://musclewiki.com/exercise/machine-pec-fly'),
+                mkEx('ex_jho_5', 'Desenvolvimento com halteres ou máquina', 'Ombros', '3', '8 a 12', 90, '', 'https://musclewiki.com/exercise/dumbbell-seated-overhead-press'),
+                mkEx('ex_jho_6', 'Elevação lateral com halteres', 'Ombro Lateral', '4', '10 a 15', 60, '', 'https://musclewiki.com/exercise/dumbbell-lateral-raise'),
+                mkEx('ex_jho_7', 'Tríceps testa na polia', 'Tríceps', '3', '10 a 12', 60, '', 'https://musclewiki.com/exercise/cable-rope-pushdown'),
+                mkEx('ex_jho_8', 'Tríceps barra W', 'Tríceps', '3', '10 a 15', 60, '', 'https://musclewiki.com/exercise/cable-rope-pushdown')
+              ]
+            },
+            {
+              id: 'w_jho_b',
+              label: 'Ficha B',
+              focus: 'Costas, Bíceps e Abdômen',
+              exercises: [
+                mkEx('ex_jho_9', 'Pulley frontal pegada neutra', 'Costas', '4', '8 a 12', 90, '', 'https://musclewiki.com/exercise/neutral-pulldown'),
+                mkEx('ex_jho_10', 'Remada curvada', 'Costas', '4', '8 a 10', 90, '', 'https://musclewiki.com/exercise/barbell-bent-over-row'),
+                mkEx('ex_jho_11', 'Remada serrote', 'Costas', '3', '8 a 12', 75, '', 'https://musclewiki.com/exercise/dumbbell-row-unilateral'),
+                mkEx('ex_jho_12', 'Crucifixo invertido', 'Posterior de Ombro', '3', '12 a 15', 60, '', 'https://musclewiki.com/pt-br/directory'),
+                mkEx('ex_jho_13', 'Rosca direta', 'Bíceps', '4', '8 a 12', 60, '', 'https://musclewiki.com/exercise/barbell-curl'),
+                mkEx('ex_jho_14', 'Rosca inclinada 45° com halteres', 'Bíceps', '3', '10 a 12', 60, '', 'https://musclewiki.com/pt-br/directory'),
+                mkEx('ex_jho_15', 'Abdominal na polia', 'Abdômen', '4', '12 a 15', 60, '', 'https://musclewiki.com/pt-br/directory'),
+                mkEx('ex_jho_16', 'Elevação de pernas', 'Abdômen Infra', '3', 'Até a falha', 60, '', 'https://musclewiki.com/pt-br/directory')
+              ]
+            },
+            {
+              id: 'w_jho_c1',
+              label: 'Ficha C1',
+              focus: 'Pernas • Ênfase em Quadríceps e Panturrilha',
+              exercises: [
+                mkEx('ex_jho_17', 'Agachamento livre ou Hack', 'Quadríceps', '4', '8 a 10', 120, '', 'https://musclewiki.com/exercise/barbell-squat'),
+                mkEx('ex_jho_18', 'Leg press 45°', 'Quadríceps', '3', '10 a 12', 90, '', 'https://musclewiki.com/exercise/machine-leg-press'),
+                mkEx('ex_jho_19', 'Cadeira extensora', 'Quadríceps', '4', '12 a 15', 75, '', 'https://musclewiki.com/exercise/machine-leg-extension'),
+                mkEx('ex_jho_20', 'Stiff', 'Posterior / Glúteos', '4', '8 a 10', 90, '', 'https://musclewiki.com/exercise/dumbbell-romanian-deadlift'),
+                mkEx('ex_jho_21', 'Mesa flexora', 'Posterior de Coxa', '4', '10 a 12', 75, '', 'https://musclewiki.com/exercise/machine-hamstring-curl'),
+                mkEx('ex_jho_22', 'Panturrilha em pé', 'Panturrilha', '4', '10 a 12', 60, '', 'https://musclewiki.com/exercise/machine-standing-calf-raises'),
+                mkEx('ex_jho_23', 'Panturrilha sentado', 'Panturrilha', '3', '10 a 12', 60, '', 'https://musclewiki.com/exercise/machine-seated-calf-raises')
+              ]
+            },
+            {
+              id: 'w_jho_c2',
+              label: 'Ficha C2',
+              focus: 'Pernas • Posteriores, Glúteos e Estabilizadores',
+              exercises: [
+                mkEx('ex_jho_24', 'Cadeira flexora', 'Posterior de Coxa', '4', '10 a 12', 75, '', 'https://musclewiki.com/exercise/machine-seated-leg-curl'),
+                mkEx('ex_jho_25', 'RDL', 'Posterior / Glúteos', '4', '8 a 10', 90, '', 'https://musclewiki.com/exercise/dumbbell-romanian-deadlift'),
+                mkEx('ex_jho_26', 'Elevação pélvica', 'Glúteos', '4', '10 a 12', 90, '', 'https://musclewiki.com/exercise/barbell-hip-thrust'),
+                mkEx('ex_jho_27', 'Agachamento barra guiada ou livre', 'Quadríceps / Glúteos', '4', '10 a 12', 120, '', 'https://musclewiki.com/exercise/barbell-squat'),
+                mkEx('ex_jho_28', 'Banco abdutor', 'Glúteo Médio', '3', '12 a 15', 60, '', 'https://musclewiki.com/exercise/machine-hip-abduction'),
+                mkEx('ex_jho_29', 'Banco adutor', 'Adutores', '3', '12 a 15', 60, '', 'https://musclewiki.com/pt-br/directory')
               ]
             }
           ]
