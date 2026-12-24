@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'treinopro_db_v3';
+  const STORAGE_KEY = 'treinopro_db_v4';
   const PROGRESS_PREFIX = 'treinopro_prog_v1_';
   const WEIGHT_PREFIX = 'treinopro_weight_v1_';
 
@@ -624,6 +624,179 @@
                 mkEx('ex_tha_33', 'Prancha lateral (Side Plank)', 'Oblíquos / Core Lateral', '2', '25–35 s/lado', 45, 'Estabilidade lateral da coluna. Cotovelo abaixo do ombro e quadril elevado; pode apoiar joelhos se precisar.', 'https://musclewiki.com/exercise/side-plank'),
                 mkEx('ex_tha_34', 'Pallof press na polia (ou elástico)', 'Core / Anti-rotação', '2', '12/lado', 45, 'Estabilidade anti-rotação do tronco. Empurre à frente resistindo à tração lateral; pausa de 2s.', 'https://musclewiki.com/exercise/cable-pallof-press'),
                 mkEx('ex_tha_35', 'Cardio moderado de baixo impacto (caminhada inclinada ou bike)', 'Cardio / Condicionamento', '1', '25–35 min', 0, 'Zona 2 — ritmo moderado e confortável, sem impacto na coluna. Fazer apenas se estiver descansada.', 'https://musclewiki.com/pt-br/directory')
+              ]
+            }
+          ]
+        },
+
+        /* ==================== 7. MATHEUS LÁZARO ==================== */
+        {
+          id: 'stu_matheus',
+          slug: 'matheus-lazaro',
+          name: 'Matheus Lázaro',
+          goal: 'Emagrecimento, Força e Condicionamento (Ênfase em Inferiores)',
+          frequency: '5x/semana (60–80 min • 78 séries) + Sábado Opcional (Cardio e Mobilidade)',
+          notes: 'Aquecimento: 5–8 min de cardio leve + 1–3 séries progressivas do primeiro exercício multiarticular (não contam). Intensidade: trabalhe em geral com 2–3 RIR, priorizando técnica limpa e controle sem buscar falha nas séries de força. Progressão: aumente a carga com o menor incremento possível apenas quando completar o topo da faixa em todas as séries mantendo boa forma. Cardio: 15–25 min de cardio moderado após os treinos de superiores quando couber; sábado é opcional (priorize descanso se houver cansaço acumulado).',
+          updatedAt: today,
+          workouts: [
+            {
+              id: 'w_mat_seg',
+              label: 'Segunda - Inferior A',
+              focus: 'Força de pernas • quadríceps em destaque • RIR 2–3',
+              exercises: [
+                mkEx('ex_mat_1', 'Agachamento livre com barra', 'Quadríceps / Força', '3', '4–6', 165, 'RIR 2–3. Descanso 150–180s. Aquecimento: 2–3 séries progressivas (não contam). Brace abdominal e amplitude tecnicamente segura.', 'https://musclewiki.com/exercise/barbell-squat'),
+                mkEx('ex_mat_2', 'Leg press 45°', 'Quadríceps', '3', '8–10', 120, 'RIR 2–3. Descer sob controle; evitar perder contato do quadril com o banco.', 'https://musclewiki.com/exercise/machine-leg-press'),
+                mkEx('ex_mat_3', 'Cadeira extensora', 'Quadríceps', '2', '10–15', 85, 'RIR 2–3. Descanso 75–90s. Evitar impulso e controlar a fase excêntrica.', 'https://musclewiki.com/exercise/machine-leg-extension'),
+                mkEx('ex_mat_4', 'Flexora sentada', 'Posterior de Coxa', '2', '10–12', 85, 'RIR 2–3. Descanso 75–90s. Manter quadril estabilizado e movimento completo.', 'https://musclewiki.com/exercise/machine-seated-leg-curl'),
+                mkEx('ex_mat_5', 'Panturrilha em pé na máquina', 'Panturrilha', '3', '10–15', 75, 'RIR 2–3. Pausa breve no pico, sem quicar na parte inferior.', 'https://musclewiki.com/exercise/machine-standing-calf-raises'),
+                mkEx('ex_mat_6', 'Prancha abdominal', 'Core / Abdômen', '2', '30–45 s', 60, 'RIR 2–3. Abdômen ativo e pelve estável; parar antes de perder postura.', 'https://musclewiki.com/exercise/forearm-plank')
+              ]
+            },
+            {
+              id: 'w_mat_ter',
+              label: 'Terça - Superior A',
+              focus: 'Peito, costas e braços • RIR 2–3 (+ 15–25 min cardio moderado)',
+              exercises: [
+                mkEx('ex_mat_7', 'Supino reto com barra', 'Peito', '3', '5–8', 135, 'RIR 2–3. Descanso 120–150s. 2 séries progressivas de aquecimento (não contam). Escápulas firmes, pés apoiados e controle na descida.', 'https://musclewiki.com/exercise/barbell-bench-press'),
+                mkEx('ex_mat_8', 'Remada articulada com apoio', 'Costas', '3', '8–10', 105, 'RIR 2–3. Descanso 90–120s. 1 série de aquecimento. Evitar impulso com lombar; completar a puxada.', 'https://musclewiki.com/exercise/machine-plate-loaded-t-bar-row'),
+                mkEx('ex_mat_9', 'Puxada alta pronada', 'Costas', '3', '8–12', 90, 'RIR 2–3. Trazer à parte alta do peito, sem jogar o corpo.', 'https://musclewiki.com/exercise/machine-pulldown'),
+                mkEx('ex_mat_10', 'Supino inclinado com halteres', 'Peito Superior', '2', '8–12', 90, 'RIR 2–3. Banco moderadamente inclinado; controle e amplitude confortável.', 'https://musclewiki.com/exercise/dumbbell-incline-bench-press'),
+                mkEx('ex_mat_11', 'Elevação lateral com halteres', 'Ombro Lateral', '2', '12–15', 70, 'RIR 2–3. Descanso 60–75s. Braços sob controle, sem balanço.', 'https://musclewiki.com/exercise/dumbbell-lateral-raise'),
+                mkEx('ex_mat_12', 'Tríceps na corda', 'Tríceps', '2', '10–15', 70, 'RIR 2–3. Descanso 60–75s. Cotovelos estáveis e sem mover ombros.', 'https://musclewiki.com/exercise/cable-rope-pushdown'),
+                mkEx('ex_mat_13', 'Rosca direta com barra W', 'Bíceps', '2', '8–12', 75, 'RIR 2–3. Evitar balançar o tronco.', 'https://musclewiki.com/exercise/ez-bar-curl')
+              ]
+            },
+            {
+              id: 'w_mat_qua',
+              label: 'Quarta - Inferior B',
+              focus: 'Cadeia posterior e glúteos • RIR 2–3',
+              exercises: [
+                mkEx('ex_mat_14', 'Terra romeno com barra', 'Posterior / Glúteos', '3', '6–8', 135, 'RIR 2–3. Descanso 120–150s. Séries progressivas de aquecimento (não contam). Movimento de quadril, barra próxima às pernas, coluna neutra.', 'https://musclewiki.com/exercise/barbell-romanian-deadlift'),
+                mkEx('ex_mat_15', 'Mesa flexora', 'Posterior de Coxa', '3', '8–12', 90, 'RIR 2–3. Quadril fixo no banco; retorno sem soltar o peso.', 'https://musclewiki.com/exercise/machine-hamstring-curl'),
+                mkEx('ex_mat_16', 'Elevação pélvica com barra', 'Glúteos', '3', '8–12', 105, 'RIR 2–3. Descanso 90–120s. Subir com glúteos; evitar hiperextensão lombar.', 'https://musclewiki.com/exercise/barbell-hip-thrust'),
+                mkEx('ex_mat_17', 'Extensão de quadril na polia (coice)', 'Glúteos', '2', '12–15/lado', 85, 'RIR 2–3. Descanso 75–90s. Tornozeleira no cabo baixo; apoio fixo, quadril estável e extensão controlada sem arquear a lombar.', 'https://musclewiki.com/exercise/cable-standing-glute-kickback'),
+                mkEx('ex_mat_18', 'Panturrilha sentada', 'Panturrilha', '2', '12–15', 75, 'RIR 2–3. Executar amplitude controlada e pausa no final.', 'https://musclewiki.com/exercise/machine-seated-calf-raises'),
+                mkEx('ex_mat_19', 'Abdominal na polia alta', 'Abdômen', '2', '12–15', 60, 'RIR 2–3. Flexionar tronco sem puxar com os braços.', 'https://musclewiki.com/exercise/cable-row-bar-kneeling-crunch')
+              ]
+            },
+            {
+              id: 'w_mat_qui',
+              label: 'Quinta - Superior B',
+              focus: 'Costas, ombros e braços • RIR 2–3 (+ 15–25 min cardio moderado)',
+              exercises: [
+                mkEx('ex_mat_20', 'Puxada à frente com pegada neutra', 'Costas', '3', '6–10', 105, 'RIR 2–3. Descanso 90–120s. 1–2 séries preparatórias. Trazer ao peito sem inclinar demais o tronco.', 'https://www.youtube.com/watch?v=eI_tlP4gZi0'),
+                mkEx('ex_mat_21', 'Desenvolvimento com halteres', 'Ombros', '3', '6–10', 120, 'RIR 2–3. 1–2 séries preparatórias. Cotovelo sob controle e abdômen firme.', 'https://musclewiki.com/exercise/dumbbell-seated-overhead-press'),
+                mkEx('ex_mat_22', 'Remada baixa com triângulo', 'Costas', '3', '8–12', 105, 'RIR 2–3. Descanso 90–120s. Manter estabilidade lombar, sem impulso.', 'https://musclewiki.com/exercise/machine-seated-cable-row'),
+                mkEx('ex_mat_23', 'Crucifixo na máquina (peck deck)', 'Peito', '2', '10–15', 85, 'RIR 2–3. Descanso 75–90s. Ombros estáveis e amplitude confortável.', 'https://musclewiki.com/exercise/machine-pec-fly'),
+                mkEx('ex_mat_24', 'Crucifixo inverso na máquina', 'Posterior de Ombro', '2', '12–15', 75, 'RIR 2–3. Elevar braços sem compensar com trapézio.', 'https://musclewiki.com/exercise/machine-reverse-fly'),
+                mkEx('ex_mat_25', 'Tríceps francês na polia', 'Tríceps', '2', '10–12', 75, 'RIR 2–3. Manter cotovelos estáveis e ombros alinhados.', 'https://musclewiki.com/exercise/cable-rope-overhead-tricep-extension'),
+                mkEx('ex_mat_26', 'Rosca martelo com halteres', 'Bíceps / Antebraço', '2', '10–12', 75, 'RIR 2–3. Evitar rotação ou balanço do tronco.', 'https://musclewiki.com/exercise/dumbbell-hammer-curl')
+              ]
+            },
+            {
+              id: 'w_mat_sex',
+              label: 'Sexta - Inferior C',
+              focus: 'Pernas completas e unilateral • RIR 2–3',
+              exercises: [
+                mkEx('ex_mat_27', 'Agachamento no hack', 'Quadríceps', '3', '8–10', 120, 'RIR 2–3. 2 séries progressivas de aquecimento (não contam). Manter pés bem apoiados e amplitude controlada.', 'https://musclewiki.com/exercise/machine-hack-squat'),
+                mkEx('ex_mat_28', 'Afundo búlgaro com halteres', 'Quadríceps / Glúteos', '2', '8–10/lado', 105, 'RIR 2–3. Descanso 90–120s. Manter equilíbrio e joelho alinhado; usar apoio se necessário.', 'https://musclewiki.com/exercise/dumbbell-bulgarian-split-squat'),
+                mkEx('ex_mat_29', 'Flexora em pé na máquina', 'Posterior de Coxa', '2', '10–12/lado', 85, 'RIR 2–3. Descanso 75–90s. Estabilizar o quadril, trabalhar os lados com igual técnica.', 'https://musclewiki.com/exercise/machine-standing-hamstring-curl'),
+                mkEx('ex_mat_30', 'Cadeira abdutora', 'Glúteo Médio', '2', '12–20', 70, 'RIR 2–3. Descanso 60–75s. Sem impulsos com tronco; controlar a volta.', 'https://musclewiki.com/exercise/machine-hip-abduction'),
+                mkEx('ex_mat_31', 'Panturrilha no leg press', 'Panturrilha', '3', '12–15', 75, 'RIR 2–3. Mover tornozelo sem esticar ou travar excessivamente os joelhos.', 'https://musclewiki.com/exercise/machine-horizontal-leg-press-calf-raise'),
+                mkEx('ex_mat_32', 'Abdominal na máquina', 'Abdômen', '2', '12–15', 60, 'RIR 2–3. Flexionar tronco lentamente; sem trancos.', 'https://musclewiki.com/exercise/machine-crunch')
+              ]
+            },
+            {
+              id: 'w_mat_sab',
+              label: 'Sábado (Opcional) - Cardio',
+              focus: 'Condicionamento e recuperação ativa • sem musculação',
+              exercises: [
+                mkEx('ex_mat_33', 'Bicicleta ergométrica (opção 1)', 'Cardio / Baixo Impacto', '1', '30–40 min', 0, 'Intensidade leve–moderada (ritmo que permita conversar sem ficar ofegante). Escolher bicicleta OU caminhada — não somar as duas.', 'https://musclewiki.com/exercise/stationary-bike'),
+                mkEx('ex_mat_34', 'Caminhada rápida (opção 2)', 'Cardio / Sustentável', '1', '30–45 min', 0, 'Alternativa à bicicleta (não precisa fazer as duas). Fazer apenas se estiver bem recuperado.', 'https://musclewiki.com/exercise/treadmill-walk'),
+                mkEx('ex_mat_35', 'Mobilidade leve', 'Mobilidade / Recuperação', '1', '10–15 min', 0, 'Quadril, tornozelo e ombros, conforme necessidade e sem dor.', 'https://www.youtube.com/watch?v=Qml18qTe0fo')
+              ]
+            }
+          ]
+        },
+
+        /* ==================== 8. RAYANNE ==================== */
+        {
+          id: 'stu_rayanne',
+          slug: 'rayanne',
+          name: 'Rayanne',
+          goal: 'Treino com Elásticos (Força e Definição)',
+          frequency: '5x/semana (Seg a Sex) + Core 2 a 3x/semana',
+          notes: 'Número de repetições depende da carga/tensão do elástico — prioridade para mais pesado e menos repetições. Core: fazer 2 a 3 vezes na semana.',
+          updatedAt: today,
+          workouts: [
+            {
+              id: 'w_ray_seg',
+              label: 'Segunda',
+              focus: 'Inferiores • Posterior e Glúteos (Elásticos)',
+              exercises: [
+                mkEx('ex_ray_1', 'Agachamento', 'Quadríceps / Glúteos', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/Yq9gvBIeSAw'),
+                mkEx('ex_ray_2', 'Stiff unilateral', 'Posterior / Glúteos', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/cS_mTIUVxjU'),
+                mkEx('ex_ray_3', 'Flexora deitada unilateral', 'Posterior de Coxa', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/73-4v83NUv4'),
+                mkEx('ex_ray_4', 'Abdução de quadril', 'Glúteo Médio', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/8NWsDeYI7Og'),
+                mkEx('ex_ray_5', 'Extensão de quadril', 'Glúteos', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/7tQRJp7Y5WU')
+              ]
+            },
+            {
+              id: 'w_ray_ter',
+              label: 'Terça',
+              focus: 'Costas e Bíceps (Elásticos)',
+              exercises: [
+                mkEx('ex_ray_6', 'Pulley', 'Costas', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/GvTwuf4DGGE'),
+                mkEx('ex_ray_7', 'Remada Baixa', 'Costas', '3', '8 a 15', 60, 'Se preferir pode fazer com o elástico no pé (vídeo alternativa: https://www.youtube.com/shorts/Jep_Gjj3PyY).', 'https://www.youtube.com/watch?v=y2QCXzQIcR8'),
+                mkEx('ex_ray_8', 'Remada curvada', 'Costas', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/fisusMldE1g'),
+                mkEx('ex_ray_9', 'Rosca direta', 'Bíceps', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/Jcp707EYkcg'),
+                mkEx('ex_ray_10', 'Rosca bayesian', 'Bíceps', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/OPXowl-VWZk')
+              ]
+            },
+            {
+              id: 'w_ray_qua',
+              label: 'Quarta',
+              focus: 'Quadríceps, Panturrilha e Adutores (Elásticos)',
+              exercises: [
+                mkEx('ex_ray_11', 'Extensão de joelho', 'Quadríceps', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/dcpM8YTcZTo'),
+                mkEx('ex_ray_12', 'Afundo', 'Quadríceps / Glúteos', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/JDoLYs3SU5k'),
+                mkEx('ex_ray_13', 'Agachamento sumô', 'Quadríceps / Adutores', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/ViztNU4ixAI'),
+                mkEx('ex_ray_14', 'Panturrilha', 'Panturrilha', '3', '8 a 15', 60, 'O pé não tem que estar sujo ksksksksks', 'https://www.youtube.com/shorts/dhSszplxL80'),
+                mkEx('ex_ray_15', 'Adução de quadril', 'Adutores', '3', '8 a 15', 60, 'Pode apoiar em algo para não desequilibrar.', 'https://www.youtube.com/watch?v=NUVYujZL4Ek')
+              ]
+            },
+            {
+              id: 'w_ray_qui',
+              label: 'Quinta',
+              focus: 'Peito, Ombros e Tríceps (Elásticos)',
+              exercises: [
+                mkEx('ex_ray_16', 'Supino', 'Peito', '3', '8 a 15', 60, '', 'https://www.youtube.com/watch?v=YufvEbOOnCI'),
+                mkEx('ex_ray_17', 'Tríceps', 'Tríceps', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/m2sXmPwWV3Y'),
+                mkEx('ex_ray_18', 'Tríceps francês', 'Tríceps', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/fAnuxaaPoWk'),
+                mkEx('ex_ray_19', 'Desenvolvimento', 'Ombros', '3', '8 a 15', 60, 'Se preferir fazer sentada da forma que mostrei.', 'https://www.youtube.com/shorts/l1HOsUoIDTw'),
+                mkEx('ex_ray_20', 'Elevação lateral', 'Ombros', '3', '8 a 15', 60, 'Se conseguir pode fazer em pé.', 'https://www.youtube.com/shorts/JYZxLVZ3PTw')
+              ]
+            },
+            {
+              id: 'w_ray_sex',
+              label: 'Sexta',
+              focus: 'Posterior e Glúteos (Elásticos)',
+              exercises: [
+                mkEx('ex_ray_21', 'RDL', 'Posterior / Glúteos', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/HNR3lCAvdyM'),
+                mkEx('ex_ray_22', 'Flexora em pé', 'Posterior de Coxa', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/sYdESopQL6I'),
+                mkEx('ex_ray_23', 'Coice em pé', 'Glúteos', '3', '8 a 15', 60, '', 'https://www.youtube.com/watch?v=S6XPIc1Rm6o'),
+                mkEx('ex_ray_24', 'Coice deitada', 'Glúteos', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/kU3rpk2l2M0'),
+                mkEx('ex_ray_25', 'Búlgaro', 'Quadríceps / Glúteos', '3', '8 a 15', 60, '', 'https://www.youtube.com/shorts/xlTUvioKmww')
+              ]
+            },
+            {
+              id: 'w_ray_core',
+              label: 'Core (2-3x/sem)',
+              focus: 'Abdômen e Lombar • 2 a 3 vezes na semana',
+              exercises: [
+                mkEx('ex_ray_26', 'Abdominal supra', 'Abdômen', '4', 'MAX.', 90, '', 'https://www.youtube.com/shorts/rJl-RaQViE8'),
+                mkEx('ex_ray_27', 'Abdominal infra', 'Abdômen Infra', '4', 'MAX.', 90, '', 'https://www.youtube.com/shorts/Oe5fPcd6K0Q'),
+                mkEx('ex_ray_28', 'Extensão lombar', 'Lombar / Core', '4', 'MAX.', 90, '2 a 3 vezes na semana.', 'https://www.youtube.com/watch?v=z0rx9swRDR0')
               ]
             }
           ]
