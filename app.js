@@ -313,8 +313,94 @@
   }
 
   /* ==========================================================================
-     PIN GATE (OPCIONAL DO PROFESSOR)
+     PIN GATE DO PROFESSOR (HASH SHA-256 — ÁREA DO ALUNO SEM SENHA)
      ========================================================================== */
+
+  const PIN_SALT = 'jhlab_pin_v1:';
+  const DEFAULT_PIN_HASH = 'ec934398d4cb108fe97f98ff193c8c0b3bdc13814bee3018b3b6207cd21ede0a';
+
+  function sha256Hex(message) {
+    function rightRotate(value, amount) {
+      return (value >>> amount) | (value << (32 - amount));
+    }
+    const mathPow = Math.pow;
+    const maxWord = mathPow(2, 32);
+    let result = '';
+    const words = [];
+    const bytes = new TextEncoder().encode(String(message || ''));
+    const asciiBitLength = bytes.length * 8;
+
+    const hash = [
+      0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+      0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+    ];
+    const k = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+
+    for (let i = 0; i < bytes.length; i++) {
+      words[i >> 2] |= bytes[i] << ((3 - (i % 4)) * 8);
+    }
+    words[bytes.length >> 2] |= 0x80 << ((3 - (bytes.length % 4)) * 8);
+    words[((bytes.length + 8) >> 6) * 16 + 15] = asciiBitLength;
+    words[((bytes.length + 8) >> 6) * 16 + 14] = Math.floor(asciiBitLength / maxWord);
+
+    for (let j = 0; j < words.length; ) {
+      const w = words.slice(j, (j += 16));
+      const oldHash = hash.slice(0);
+      for (let i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 = hash[7] +
+          (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+          ((e & hash[5]) ^ ((~e) & hash[6])) +
+          k[i] +
+          (w[i] = (i < 16) ? (w[i] | 0) : (
+            (w[i - 16] | 0) +
+            (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+            (w[i - 7] | 0) +
+            (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+          ) | 0);
+        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+          ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+
+        hash.unshift((temp1 + temp2) | 0);
+        hash[4] = (hash[4] + temp1) | 0;
+        hash.pop();
+      }
+      for (let i = 0; i < 8; i++) {
+        hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+    }
+
+    for (let i = 0; i < 8; i++) {
+      for (let j = 3; j >= 0; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+        result += (b < 16 ? '0' : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  function verifyTrainerPin(entered) {
+    const clean = String(entered || '').trim();
+    if (!clean) return false;
+    const trainer = (state.db && state.db.trainer) || {};
+    if (trainer.pinHash) {
+      return sha256Hex(PIN_SALT + clean) === String(trainer.pinHash).trim();
+    }
+    if (trainer.pin) {
+      return clean === String(trainer.pin).trim();
+    }
+    return sha256Hex(PIN_SALT + clean) === DEFAULT_PIN_HASH;
+  }
 
   function isPinUnlocked() {
     try {
@@ -332,22 +418,32 @@
     }
   }
 
+  function lockTrainerSession() {
+    try {
+      sessionStorage.removeItem('treinopro_pin_ok');
+    } catch (e) {
+      // ignora
+    }
+    renderPinGate();
+  }
+
   function renderPinGate() {
     hideAllViews();
     els.pinGate.classList.remove('hidden');
-    const brand = (state.db.trainer && state.db.trainer.brandName) || 'Personal Treinos';
+    const brand = (state.db.trainer && state.db.trainer.brandName) || 'JHLab Treinos';
     document.title = 'Acesso do Professor — ' + brand;
 
     els.pinGate.innerHTML =
       '<div class="pin-card">' +
         '<div class="brand-mark" style="margin:0 auto 14px;width:48px;height:48px;font-size:1.25rem;">' + escapeHtml(getInitials(brand)) + '</div>' +
         '<h1 style="margin:0 0 6px;font-size:1.3rem;">' + escapeHtml(brand) + '</h1>' +
-        '<p class="helper-text" style="margin-bottom:18px;">Digite seu PIN de professor para acessar o painel de fichas.</p>' +
+        '<p class="helper-text" style="margin-bottom:18px;">Área restrita do professor. Digite seu PIN de segurança para acessar e editar as fichas.</p>' +
         '<form id="pin-form">' +
-          '<input id="pin-input" type="password" inputmode="numeric" class="input" placeholder="PIN do professor" autocomplete="off" style="text-align:center;font-size:1.1rem;letter-spacing:0.2em;margin-bottom:12px;" required>' +
+          '<input id="pin-input" type="password" inputmode="numeric" class="input" placeholder="PIN do professor" autocomplete="off" style="text-align:center;font-size:1.15rem;letter-spacing:0.22em;margin-bottom:12px;" required>' +
           '<div id="pin-error" class="helper-text" style="color:var(--danger);min-height:20px;margin-bottom:8px;"></div>' +
-          '<button type="submit" class="btn btn-primary" style="width:100%;">Entrar no Painel</button>' +
+          '<button type="submit" class="btn btn-primary" style="width:100%;">🔓 Entrar no Painel</button>' +
         '</form>' +
+        '<p class="helper-text" style="margin-top:14px;font-size:0.78rem;">Alunos acessam diretamente pelo link individual, sem precisar de senha.</p>' +
       '</div>';
 
     const form = document.getElementById('pin-form');
@@ -359,7 +455,7 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         const entered = (input.value || '').trim();
-        if (entered === String(state.db.trainer.pin || '').trim()) {
+        if (verifyTrainerPin(entered)) {
           markPinUnlocked();
           enterTrainerMode();
         } else {
@@ -376,7 +472,7 @@
      ========================================================================== */
 
   function enterTrainerMode() {
-    if (state.db.trainer && state.db.trainer.pin && !isPinUnlocked()) {
+    if (!isPinUnlocked()) {
       renderPinGate();
       return;
     }
@@ -431,8 +527,14 @@
           '</span>' +
           '<button type="button" class="btn btn-sm btn-ghost-dark" id="btn-open-settings">⚙ Configurações</button>' +
           '<button type="button" class="btn btn-sm btn-ghost-dark" id="btn-open-backup">💾 Backup / Restaurar</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost-dark" id="btn-lock-panel" title="Bloquear Área do Professor">🔒 Sair</button>' +
         '</div>' +
       '</div>';
+
+    document.getElementById('btn-lock-panel').addEventListener('click', function () {
+      flushPendingSave();
+      lockTrainerSession();
+    });
 
     document.getElementById('brand-home-btn').addEventListener('click', function () {
       if (state.trainerPage !== 'dashboard') {
@@ -2499,8 +2601,9 @@
             '<p class="helper-text" style="margin-top:4px;">Quando preenchido, exibe o botão "Falar com o Personal" no topo da Área do Aluno.</p>' +
           '</div>' +
           '<div>' +
-            '<label class="field-label" for="cfg-pin">PIN de Proteção do Painel (opcional)</label>' +
-            '<input id="cfg-pin" class="input" type="password" value="' + escapeHtml(t.pin || '') + '" placeholder="Deixe vazio para acesso livre" autocomplete="new-password">' +
+            '<label class="field-label" for="cfg-pin">Alterar PIN do Professor</label>' +
+            '<input id="cfg-pin" class="input" type="password" inputmode="numeric" value="" placeholder="Deixe vazio para manter o PIN atual" autocomplete="new-password">' +
+            '<p class="helper-text" style="margin-top:4px;">A Área do Professor está sempre protegida por PIN. A Área do Aluno continua sem senha.</p>' +
           '</div>' +
         '</form>',
       footerHtml:
@@ -2511,22 +2614,23 @@
     document.getElementById('cfg-cancel').addEventListener('click', closeModal);
     document.getElementById('settings-form').addEventListener('submit', function (e) {
       e.preventDefault();
+      const newPin = (document.getElementById('cfg-pin').value || '').trim();
+      const prevPinHash = (state.db.trainer && state.db.trainer.pinHash) || '';
       state.db.trainer = {
-        brandName: (document.getElementById('cfg-brand').value || '').trim() || 'Personal Treinos',
+        brandName: (document.getElementById('cfg-brand').value || '').trim() || 'JHLab Treinos',
         trainerName: (document.getElementById('cfg-trainer').value || '').trim(),
         whatsapp: (document.getElementById('cfg-wa').value || '').trim(),
-        pin: (document.getElementById('cfg-pin').value || '').trim()
+        pin: '',
+        pinHash: newPin ? sha256Hex(PIN_SALT + newPin) : prevPinHash
       };
-      if (state.db.trainer.pin) {
-        markPinUnlocked();
-      }
+      markPinUnlocked();
       Store.syncDB(state.db);
       closeModal();
       renderTrainerTopbar();
       if (state.trainerPage === 'editor' && getActiveStudent()) {
         refreshShareBoxUI(getActiveStudent());
       }
-      showToast('Configurações salvas!');
+      showToast(newPin ? 'Configurações e novo PIN salvos!' : 'Configurações salvas!');
     });
   }
 
