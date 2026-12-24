@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'treinopro_db_v2';
+  const STORAGE_KEY = 'treinopro_db_v3';
   const PROGRESS_PREFIX = 'treinopro_prog_v1_';
   const WEIGHT_PREFIX = 'treinopro_weight_v1_';
 
@@ -289,7 +289,7 @@
                 mkEx('ex_ama_24', 'RDL', 'Posterior / Glúteos', '4', '8 a 12', 90, 'Aquecimento 50% da carga (não conta).', 'https://www.youtube.com/shorts/vnEANU7BqqY'),
                 mkEx('ex_ama_25', 'Mesa flexora', 'Posterior de Coxa', '4', '10 a 12', 90, 'Manter 1s no pico de contração.', 'https://www.youtube.com/shorts/IRz4e6uYAGU'),
                 mkEx('ex_ama_26', 'Abdutora em pé', 'Glúteo Médio', '4', '10 a 12', 90, '', 'https://www.youtube.com/shorts/2FxSXz8SUOI'),
-                mkEx('ex_ama_27', 'Coice máquina', 'Glúteos', '4', '10 a 12', 90, '', ''),
+                mkEx('ex_ama_27', 'Coice máquina', 'Glúteos', '4', '10 a 12', 90, '', 'https://musclewiki.com/exercise/machine-glute-kickback'),
                 mkEx('ex_ama_28', 'Elevação pélvica máquina', 'Glúteos', '4', '10 a 12', 90, '', 'https://www.youtube.com/watch?v=DnHjZpt76NU')
               ]
             },
@@ -410,7 +410,7 @@
                 mkEx('ex_jul_2', 'Crucifixo no peck deck', 'Peito', '3', '10–15', 90, 'Amplitude confortável e controle da fase excêntrica.', 'https://musclewiki.com/exercise/machine-pec-fly'),
                 mkEx('ex_jul_3', 'Remada articulada com apoio', 'Costas', '3', '8–12', 120, 'Evite impulsionar o tronco.', 'https://musclewiki.com/exercise/machine-plate-loaded-row'),
                 mkEx('ex_jul_4', 'Tríceps corda', 'Tríceps', '2', '10–15', 75, 'Cotovelos estáveis; extensão completa sem compensação.', 'https://musclewiki.com/exercise/cable-rope-pushdown'),
-                mkEx('ex_jul_5', 'Rosca direta barra W', 'Bíceps', '2', '8–12', 75, 'Evite balançar o corpo.', 'https://musclewiki.com/exercise/barbell-curl')
+                mkEx('ex_jul_5', 'Rosca direta barra W', 'Bíceps', '2', '8–12', 75, 'Evite balançar o corpo.', 'https://musclewiki.com/exercise/ez-bar-curl')
               ]
             },
             {
@@ -423,7 +423,7 @@
                 mkEx('ex_jul_8', 'Cadeira extensora', 'Quadríceps', '2', '12–15', 90, 'Movimento controlado, sem impulsos.', 'https://musclewiki.com/exercise/machine-leg-extension'),
                 mkEx('ex_jul_9', 'Mesa flexora', 'Posterior de Coxa', '3', '10–15', 90, 'Controle excêntrico e quadril estável.', 'https://musclewiki.com/exercise/machine-hamstring-curl'),
                 mkEx('ex_jul_10', 'Panturrilha em pé', 'Panturrilha', '3', '10–15', 75, 'Amplitude confortável, sem quicar.', 'https://musclewiki.com/exercise/machine-standing-calf-raises'),
-                mkEx('ex_jul_11', 'Abdominal na máquina', 'Abdômen', '2', '10–15', 60, 'Priorize flexão do tronco, sem tracionar com braços.', 'https://musclewiki.com/pt-br/directory')
+                mkEx('ex_jul_11', 'Abdominal na máquina', 'Abdômen', '2', '10–15', 60, 'Priorize flexão do tronco, sem tracionar com braços.', 'https://musclewiki.com/exercise/machine-crunch')
               ]
             },
             {
@@ -435,9 +435,9 @@
                 mkEx('ex_jul_13', 'Remada unilateral com halter', 'Costas', '2', '8–12', 120, 'Execute igualmente em ambos os lados.', 'https://musclewiki.com/exercise/dumbbell-row-unilateral'),
                 mkEx('ex_jul_14', 'Supino reto na máquina', 'Peito', '2', '8–12', 120, 'Amplitude confortável, sem perder a estabilidade.', 'https://musclewiki.com/exercise/machine-chest-press'),
                 mkEx('ex_jul_15', 'Elevação lateral com halteres', 'Ombro Lateral', '3', '12–20', 75, 'Sem balanço, mantenha controle do movimento.', 'https://musclewiki.com/exercise/dumbbell-lateral-raise'),
-                mkEx('ex_jul_16', 'Crucifixo inverso', 'Posterior de Ombro', '2', '12–15', 75, 'Foque deltoide posterior; evite elevar os ombros.', 'https://musclewiki.com/pt-br/directory'),
-                mkEx('ex_jul_17', 'Rosca Scott', 'Bíceps', '2', '8–12', 90, 'Não relaxe bruscamente no final da descida.', 'https://musclewiki.com/pt-br/directory'),
-                mkEx('ex_jul_18', 'Tríceps francês na polia', 'Tríceps', '2', '10–15', 75, 'Mantenha cotovelos estáveis.', 'https://musclewiki.com/pt-br/directory')
+                mkEx('ex_jul_16', 'Crucifixo inverso', 'Posterior de Ombro', '2', '12–15', 75, 'Foque deltoide posterior; evite elevar os ombros.', 'https://musclewiki.com/exercise/machine-reverse-fly'),
+                mkEx('ex_jul_17', 'Rosca Scott', 'Bíceps', '2', '8–12', 90, 'Não relaxe bruscamente no final da descida.', 'https://musclewiki.com/exercise/ez-bar-preacher-curl'),
+                mkEx('ex_jul_18', 'Tríceps francês na polia', 'Tríceps', '2', '10–15', 75, 'Mantenha cotovelos estáveis.', 'https://musclewiki.com/exercise/cable-rope-overhead-tricep-extension')
               ]
             },
             {
@@ -445,12 +445,12 @@
               label: 'D - Quinta',
               focus: 'Inferiores II • Posteriores, glúteos e abdômen (15 séries)',
               exercises: [
-                mkEx('ex_jul_19', 'Stiff com barra', 'Posterior / Glúteos', '3', '6–10', 150, 'Descanso 2–3 min. Priorize movimento de quadril e coluna neutra.', 'https://musclewiki.com/exercise/dumbbell-romanian-deadlift'),
+                mkEx('ex_jul_19', 'Stiff com barra', 'Posterior / Glúteos', '3', '6–10', 150, 'Descanso 2–3 min. Priorize movimento de quadril e coluna neutra.', 'https://musclewiki.com/exercise/barbell-stiff-leg-deadlifts'),
                 mkEx('ex_jul_20', 'Cadeira flexora sentada', 'Posterior de Coxa', '3', '8–12', 90, 'Amplitude controlada, sem perder contato com banco.', 'https://musclewiki.com/exercise/machine-seated-leg-curl'),
                 mkEx('ex_jul_21', 'Leg press 45°', 'Quadríceps', '2', '10–12', 120, 'Foco em execução consistente; sem precisar ir à falha.', 'https://musclewiki.com/exercise/machine-leg-press'),
                 mkEx('ex_jul_22', 'Elevação pélvica', 'Glúteos', '2', '8–12', 120, 'Evite hiperextender a lombar no topo.', 'https://musclewiki.com/exercise/barbell-hip-thrust'),
                 mkEx('ex_jul_23', 'Panturrilha sentada', 'Panturrilha', '3', '10–15', 75, 'Controle o início e o final da repetição.', 'https://musclewiki.com/exercise/machine-seated-calf-raises'),
-                mkEx('ex_jul_24', 'Elevação de joelhos', 'Abdômen', '2', '10–15', 60, 'Não balance; controle a pelve.', 'https://musclewiki.com/pt-br/directory')
+                mkEx('ex_jul_24', 'Elevação de joelhos', 'Abdômen', '2', '10–15', 60, 'Não balance; controle a pelve.', 'https://musclewiki.com/exercise/hanging-knee-raises')
               ]
             },
             {
@@ -460,10 +460,10 @@
               exercises: [
                 mkEx('ex_jul_25', 'Supino máquina convergente', 'Peito', '2', '8–12', 120, 'Contração controlada, sem perder a posição.', 'https://musclewiki.com/exercise/machine-chest-press'),
                 mkEx('ex_jul_26', 'Remada baixa com triângulo', 'Costas', '2', '8–12', 120, 'Tronco estável; cotovelos próximos ao corpo.', 'https://musclewiki.com/exercise/machine-seated-cable-row'),
-                mkEx('ex_jul_27', 'Rosca inclinada com halteres', 'Bíceps', '3', '8–12', 90, 'Evite mover os ombros para ajudar a subida.', 'https://musclewiki.com/pt-br/directory'),
-                mkEx('ex_jul_28', 'Tríceps barra reta na polia', 'Tríceps', '3', '8–12', 90, 'Punhos alinhados e cotovelos estáveis.', 'https://musclewiki.com/exercise/cable-rope-pushdown'),
-                mkEx('ex_jul_29', 'Elevação lateral na polia', 'Ombro Lateral', '2', '12–20', 75, 'Movimento controlado, sem impulso.', 'https://musclewiki.com/exercise/dumbbell-lateral-raise'),
-                mkEx('ex_jul_30', 'Abdominal na polia', 'Abdômen', '2', '10–15', 60, 'Flexione o tronco, não apenas os quadris.', 'https://musclewiki.com/pt-br/directory')
+                mkEx('ex_jul_27', 'Rosca inclinada com halteres', 'Bíceps', '3', '8–12', 90, 'Evite mover os ombros para ajudar a subida.', 'https://musclewiki.com/exercise/dumbbell-incline-curl'),
+                mkEx('ex_jul_28', 'Tríceps barra reta na polia', 'Tríceps', '3', '8–12', 90, 'Punhos alinhados e cotovelos estáveis.', 'https://musclewiki.com/exercise/cable-bar-pushdown'),
+                mkEx('ex_jul_29', 'Elevação lateral na polia', 'Ombro Lateral', '2', '12–20', 75, 'Movimento controlado, sem impulso.', 'https://musclewiki.com/exercise/cable-low-single-arm-lateral-raise'),
+                mkEx('ex_jul_30', 'Abdominal na polia', 'Abdômen', '2', '10–15', 60, 'Flexione o tronco, não apenas os quadris.', 'https://musclewiki.com/exercise/cable-rope-kneeling-crunch')
               ]
             }
           ]
@@ -485,13 +485,13 @@
               focus: 'Peito, Ombros e Tríceps',
               exercises: [
                 mkEx('ex_jho_1', 'Supino inclinado 30° com halteres', 'Peito Superior', '4', '8 a 10', 90, '', 'https://musclewiki.com/exercise/dumbbell-incline-bench-press'),
-                mkEx('ex_jho_2', 'Supino reto com halteres', 'Peito', '3', '8 a 12', 90, '', 'https://musclewiki.com/exercise/barbell-bench-press'),
-                mkEx('ex_jho_3', 'Crucifixo inclinado 30°', 'Peito Superior', '3', '10 a 15', 75, '', 'https://musclewiki.com/exercise/machine-pec-fly'),
+                mkEx('ex_jho_2', 'Supino reto com halteres', 'Peito', '3', '8 a 12', 90, '', 'https://musclewiki.com/exercise/dumbbell-bench-press'),
+                mkEx('ex_jho_3', 'Crucifixo inclinado 30°', 'Peito Superior', '3', '10 a 15', 75, '', 'https://musclewiki.com/exercise/dumbbell-incline-chest-flys'),
                 mkEx('ex_jho_4', 'Voador', 'Peito', '3', '10 a 15', 60, '', 'https://musclewiki.com/exercise/machine-pec-fly'),
                 mkEx('ex_jho_5', 'Desenvolvimento com halteres ou máquina', 'Ombros', '3', '8 a 12', 90, '', 'https://musclewiki.com/exercise/dumbbell-seated-overhead-press'),
                 mkEx('ex_jho_6', 'Elevação lateral com halteres', 'Ombro Lateral', '4', '10 a 15', 60, '', 'https://musclewiki.com/exercise/dumbbell-lateral-raise'),
-                mkEx('ex_jho_7', 'Tríceps testa na polia', 'Tríceps', '3', '10 a 12', 60, '', 'https://musclewiki.com/exercise/cable-rope-pushdown'),
-                mkEx('ex_jho_8', 'Tríceps barra W', 'Tríceps', '3', '10 a 15', 60, '', 'https://musclewiki.com/exercise/cable-rope-pushdown')
+                mkEx('ex_jho_7', 'Tríceps testa na polia', 'Tríceps', '3', '10 a 12', 60, '', 'https://musclewiki.com/exercise/cable-rope-skullcrusher'),
+                mkEx('ex_jho_8', 'Tríceps barra W', 'Tríceps', '3', '10 a 15', 60, '', 'https://musclewiki.com/exercise/cable-bar-pushdown')
               ]
             },
             {
@@ -502,11 +502,11 @@
                 mkEx('ex_jho_9', 'Pulley frontal pegada neutra', 'Costas', '4', '8 a 12', 90, '', 'https://musclewiki.com/exercise/neutral-pulldown'),
                 mkEx('ex_jho_10', 'Remada curvada', 'Costas', '4', '8 a 10', 90, '', 'https://musclewiki.com/exercise/barbell-bent-over-row'),
                 mkEx('ex_jho_11', 'Remada serrote', 'Costas', '3', '8 a 12', 75, '', 'https://musclewiki.com/exercise/dumbbell-row-unilateral'),
-                mkEx('ex_jho_12', 'Crucifixo invertido', 'Posterior de Ombro', '3', '12 a 15', 60, '', 'https://musclewiki.com/pt-br/directory'),
+                mkEx('ex_jho_12', 'Crucifixo invertido', 'Posterior de Ombro', '3', '12 a 15', 60, '', 'https://musclewiki.com/exercise/machine-reverse-fly'),
                 mkEx('ex_jho_13', 'Rosca direta', 'Bíceps', '4', '8 a 12', 60, '', 'https://musclewiki.com/exercise/barbell-curl'),
-                mkEx('ex_jho_14', 'Rosca inclinada 45° com halteres', 'Bíceps', '3', '10 a 12', 60, '', 'https://musclewiki.com/pt-br/directory'),
-                mkEx('ex_jho_15', 'Abdominal na polia', 'Abdômen', '4', '12 a 15', 60, '', 'https://musclewiki.com/pt-br/directory'),
-                mkEx('ex_jho_16', 'Elevação de pernas', 'Abdômen Infra', '3', 'Até a falha', 60, '', 'https://musclewiki.com/pt-br/directory')
+                mkEx('ex_jho_14', 'Rosca inclinada 45° com halteres', 'Bíceps', '3', '10 a 12', 60, '', 'https://musclewiki.com/exercise/dumbbell-incline-curl'),
+                mkEx('ex_jho_15', 'Abdominal na polia', 'Abdômen', '4', '12 a 15', 60, '', 'https://musclewiki.com/exercise/cable-rope-kneeling-crunch'),
+                mkEx('ex_jho_16', 'Elevação de pernas', 'Abdômen Infra', '3', 'Até a falha', 60, '', 'https://musclewiki.com/exercise/laying-leg-raises')
               ]
             },
             {
@@ -517,7 +517,7 @@
                 mkEx('ex_jho_17', 'Agachamento livre ou Hack', 'Quadríceps', '4', '8 a 10', 120, '', 'https://musclewiki.com/exercise/barbell-squat'),
                 mkEx('ex_jho_18', 'Leg press 45°', 'Quadríceps', '3', '10 a 12', 90, '', 'https://musclewiki.com/exercise/machine-leg-press'),
                 mkEx('ex_jho_19', 'Cadeira extensora', 'Quadríceps', '4', '12 a 15', 75, '', 'https://musclewiki.com/exercise/machine-leg-extension'),
-                mkEx('ex_jho_20', 'Stiff', 'Posterior / Glúteos', '4', '8 a 10', 90, '', 'https://musclewiki.com/exercise/dumbbell-romanian-deadlift'),
+                mkEx('ex_jho_20', 'Stiff', 'Posterior / Glúteos', '4', '8 a 10', 90, '', 'https://musclewiki.com/exercise/barbell-stiff-leg-deadlifts'),
                 mkEx('ex_jho_21', 'Mesa flexora', 'Posterior de Coxa', '4', '10 a 12', 75, '', 'https://musclewiki.com/exercise/machine-hamstring-curl'),
                 mkEx('ex_jho_22', 'Panturrilha em pé', 'Panturrilha', '4', '10 a 12', 60, '', 'https://musclewiki.com/exercise/machine-standing-calf-raises'),
                 mkEx('ex_jho_23', 'Panturrilha sentado', 'Panturrilha', '3', '10 a 12', 60, '', 'https://musclewiki.com/exercise/machine-seated-calf-raises')
@@ -531,9 +531,99 @@
                 mkEx('ex_jho_24', 'Cadeira flexora', 'Posterior de Coxa', '4', '10 a 12', 75, '', 'https://musclewiki.com/exercise/machine-seated-leg-curl'),
                 mkEx('ex_jho_25', 'RDL', 'Posterior / Glúteos', '4', '8 a 10', 90, '', 'https://musclewiki.com/exercise/dumbbell-romanian-deadlift'),
                 mkEx('ex_jho_26', 'Elevação pélvica', 'Glúteos', '4', '10 a 12', 90, '', 'https://musclewiki.com/exercise/barbell-hip-thrust'),
-                mkEx('ex_jho_27', 'Agachamento barra guiada ou livre', 'Quadríceps / Glúteos', '4', '10 a 12', 120, '', 'https://musclewiki.com/exercise/barbell-squat'),
+                mkEx('ex_jho_27', 'Agachamento barra guiada ou livre', 'Quadríceps / Glúteos', '4', '10 a 12', 120, '', 'https://musclewiki.com/exercise/smith-machine-squat'),
                 mkEx('ex_jho_28', 'Banco abdutor', 'Glúteo Médio', '3', '12 a 15', 60, '', 'https://musclewiki.com/exercise/machine-hip-abduction'),
-                mkEx('ex_jho_29', 'Banco adutor', 'Adutores', '3', '12 a 15', 60, '', 'https://musclewiki.com/pt-br/directory')
+                mkEx('ex_jho_29', 'Banco adutor', 'Adutores', '3', '12 a 15', 60, '', 'https://musclewiki.com/exercise/machine-hip-adduction')
+              ]
+            }
+          ]
+        },
+
+        /* ==================== 6. THAYNA ==================== */
+        {
+          id: 'stu_thayna',
+          slug: 'thayna',
+          name: 'Thayna',
+          goal: 'Emagrecimento, Condicionamento e Ênfase em Glúteos e Core',
+          frequency: '5x/semana (Seg a Sex • ~60 min) + Sábado Opcional (Cardio e Core)',
+          notes: 'Aquecimento: 5 min leves + 1–2 séries preparatórias no 1º exercício do dia (não contam). Intensidade: comece em RIR 2–3 e evolua para RIR 1–2 conforme boa recuperação. PROTEÇÃO DA COLUNA: prioridade total à coluna neutra, lombar sempre apoiada nas máquinas e zero carga axial pesada — interrompa ou adapte qualquer exercício que cause dor lombar. SONO E RECUPERAÇÃO: com rotina de ~5h de sono, priorize constância em vez de exaustão; em dias de baixa energia, reduza 1 série ou mantenha cargas com foco técnico. CARDIO: 15–20 min de cardio moderado de baixo impacto (caminhada inclinada ou bike) após a musculação 3–4x/sem. PROGRESSÃO: aumente 2–5% só ao atingir o topo das repetições com boa execução. SOBRE O ABDÔMEN: o core fortalece e protege a coluna, enquanto a definição vem da constância no déficit calórico, treino e gasto diário.',
+          updatedAt: today,
+          workouts: [
+            {
+              id: 'w_tha_seg',
+              label: 'Segunda - Glúteos e Posteriores',
+              focus: 'Glúteos e Posteriores (Spine-Friendly) • RIR 2–3',
+              exercises: [
+                mkEx('ex_tha_1', 'Elevação pélvica na máquina (ou barra)', 'Glúteos', '3', '8–12', 90, '1–2 séries de aquecimento (não contam). RIR 2–3. Queixo próximo ao peito, costelas fechadas e pausa de 1–2s no topo sem hiperextender a lombar.', 'https://musclewiki.com/exercise/machine-hip-thrust'),
+                mkEx('ex_tha_2', 'Cadeira flexora', 'Posterior de Coxa', '3', '10–12', 75, 'RIR 2–3. Costas e quadril totalmente apoiados no encosto; retorno controlado em 3s.', 'https://musclewiki.com/exercise/machine-seated-leg-curl'),
+                mkEx('ex_tha_3', 'Cadeira abdutora', 'Glúteo Médio', '3', '12–15', 60, 'RIR 2. Tronco estável e coluna neutra; segurar 1s na abertura máxima sem inclinar a lombar.', 'https://musclewiki.com/exercise/machine-hip-abduction'),
+                mkEx('ex_tha_4', 'Coice na polia (perna estendida)', 'Glúteos', '3', '12–15/lado', 60, 'RIR 2. Core travado para não arquear a lombar ao estender o quadril; pausa de 1s na contração.', 'https://musclewiki.com/exercise/cable-standing-straight-leg-glute-kickback'),
+                mkEx('ex_tha_5', 'Prancha frontal isométrica', 'Core / Abdômen', '3', '30–45 s', 45, 'Estabilidade anti-extensão (spine-friendly). Glúteos e abdômen firmes; pare se a lombar começar a afundar.', 'https://musclewiki.com/exercise/forearm-plank')
+              ]
+            },
+            {
+              id: 'w_tha_ter',
+              label: 'Terça - Superiores A',
+              focus: 'Costas, Postura e Bíceps • RIR 2–3',
+              exercises: [
+                mkEx('ex_tha_6', 'Puxada frontal pegada neutra', 'Costas', '3', '8–12', 90, '1–2 séries de aquecimento. RIR 2–3. Conduza os cotovelos para baixo com peito aberto, sem balançar a lombar.', 'https://musclewiki.com/exercise/neutral-pulldown'),
+                mkEx('ex_tha_7', 'Remada articulada com apoio no peito', 'Costas', '3', '10–12', 90, 'RIR 2–3. Peito sempre apoiado no suporte (zero sobrecarga lombar); feche bem as escápulas.', 'https://musclewiki.com/exercise/machine-plate-loaded-row'),
+                mkEx('ex_tha_8', 'Remada baixa na polia (triângulo)', 'Costas', '2', '10–12', 75, 'RIR 2–3. Coluna neutra e tronco estável durante toda a puxada; evite inclinar excessivamente.', 'https://musclewiki.com/exercise/machine-seated-cable-row'),
+                mkEx('ex_tha_9', 'Face pull na polia com corda', 'Posterior de Ombro / Postura', '3', '12–15', 60, 'RIR 2. Excelente para postura; puxe a corda em direção à testa abrindo os cotovelos e rodando os ombros para fora.', 'https://musclewiki.com/exercise/cable-rope-face-pulls'),
+                mkEx('ex_tha_10', 'Rosca na polia com barra W', 'Bíceps', '2', '10–12', 60, 'RIR 2. Cotovelos fixos ao lado do tronco e abdômen firme para não compensar com a lombar.', 'https://musclewiki.com/exercise/cable-bar-curl'),
+                mkEx('ex_tha_11', 'Rosca martelo com halteres', 'Bíceps / Antebraço', '2', '10–12', 60, 'RIR 2. Pegada neutra e descida controlada; pode fazer sentada com encosto para maior estabilidade lombar.', 'https://musclewiki.com/exercise/dumbbell-hammer-curl')
+              ]
+            },
+            {
+              id: 'w_tha_qua',
+              label: 'Quarta - Quadríceps e Glúteos',
+              focus: 'Quadríceps e Glúteos (Sem Compressão Axial) • RIR 2–3',
+              exercises: [
+                mkEx('ex_tha_12', 'Leg press 45° (ou horizontal)', 'Quadríceps / Glúteos', '3', '10–12', 90, '1–2 séries de aquecimento. RIR 2–3. Lombar e sacro SEMPRE colados no encosto — pare antes do quadril enrolar; não trave os joelhos.', 'https://musclewiki.com/exercise/machine-leg-press'),
+                mkEx('ex_tha_13', 'Agachamento búlgaro com halteres', 'Quadríceps / Glúteos', '3', '8–10/lado', 75, 'RIR 2–3. Carga moderada sem compressão axial na coluna; tronco firme com leve inclinação à frente.', 'https://musclewiki.com/exercise/dumbbell-bulgarian-split-squat'),
+                mkEx('ex_tha_14', 'Cadeira extensora', 'Quadríceps', '3', '12–15', 60, 'RIR 2. Costas totalmente apoiadas; subida controlada sem trancos e pausa breve no topo.', 'https://musclewiki.com/exercise/machine-leg-extension'),
+                mkEx('ex_tha_15', 'Cadeira adutora', 'Adutores', '3', '12–15', 60, 'RIR 2. Lombar apoiada no banco; fechamento controlado com pausa de 1s e abertura lenta.', 'https://musclewiki.com/exercise/machine-hip-adduction'),
+                mkEx('ex_tha_16', 'Panturrilha sentada na máquina', 'Panturrilha', '3', '12–15', 45, 'RIR 2. Sem carga sobre a coluna; amplitude completa com pausa de 1s embaixo e 1s em cima.', 'https://musclewiki.com/exercise/machine-seated-calf-raises')
+              ]
+            },
+            {
+              id: 'w_tha_qui',
+              label: 'Quinta - Superiores B + Core',
+              focus: 'Peito, Ombros, Tríceps e Core • RIR 2–3',
+              exercises: [
+                mkEx('ex_tha_17', 'Supino reto na máquina', 'Peito', '3', '10–12', 90, '1–2 séries de aquecimento. RIR 2–3. Costas e escápulas estáveis no encosto; controle a descida.', 'https://musclewiki.com/exercise/machine-chest-press'),
+                mkEx('ex_tha_18', 'Supino inclinado com halteres', 'Peito Superior', '2', '10–12', 75, 'RIR 2–3. Banco a ~30°, pés firmes no chão e lombar estável sem hiperextensão.', 'https://musclewiki.com/exercise/dumbbell-incline-bench-press'),
+                mkEx('ex_tha_19', 'Desenvolvimento de ombros na máquina', 'Ombros', '2', '10–12', 75, 'RIR 2–3. Costas coladas no encosto e abdômen travado; se sentir desconforto lombar, troque por +1 série de elevação lateral.', 'https://musclewiki.com/exercise/machine-overhand-overhead-press'),
+                mkEx('ex_tha_20', 'Elevação lateral com halteres', 'Ombro Lateral', '3', '12–15', 60, 'RIR 2. Suba até a linha dos ombros com controle, sem balançar o tronco ou compensar na lombar.', 'https://musclewiki.com/exercise/dumbbell-lateral-raise'),
+                mkEx('ex_tha_21', 'Tríceps pulley com corda', 'Tríceps', '2', '10–15', 60, 'RIR 2. Cotovelos fixos junto ao tronco, coluna neutra e abrir levemente a corda no final.', 'https://musclewiki.com/exercise/cable-rope-pushdown'),
+                mkEx('ex_tha_22', 'Dead bug (inseto morto)', 'Core / Abdômen', '2', '10–12/lado', 45, 'Core anti-extensão (spine-friendly). Lombar suavemente pressionada contra o colchonete ao estender braço e perna opostos.', 'https://musclewiki.com/exercise/dead-bug'),
+                mkEx('ex_tha_23', 'Pallof press na polia', 'Core / Oblíquos', '2', '10–12/lado', 45, 'Core anti-rotação (spine-friendly). Empurre o pegador à frente sem deixar o cabo girar o tronco; pausa de 2s.', 'https://musclewiki.com/exercise/cable-pallof-press')
+              ]
+            },
+            {
+              id: 'w_tha_sex',
+              label: 'Sexta - Glúteos e Posteriores',
+              focus: 'Glúteos (Ênfase Máxima) e Posteriores • RIR 2–3',
+              exercises: [
+                mkEx('ex_tha_24', 'Elevação pélvica com barra (ou máquina)', 'Glúteos', '4', '8–12', 90, '1–2 séries de aquecimento. RIR 2 (RIR 1–2 nas sem. 3–4). Exercício principal para glúteos seguro para coluna; segure 1–2s no topo sem arquear lombar.', 'https://musclewiki.com/exercise/barbell-hip-thrust'),
+                mkEx('ex_tha_25', 'Leg press unilateral (pés altos)', 'Glúteos / Posteriores', '3', '10–12/lado', 75, 'RIR 2–3. Pé na parte superior da plataforma para enfatizar glúteos; lombar e quadril colados no banco.', 'https://musclewiki.com/exercise/machine-single-leg-leg-press'),
+                mkEx('ex_tha_26', 'Mesa flexora', 'Posterior de Coxa', '3', '10–12', 75, 'RIR 2. Quadril pressionado contra o banco durante toda a flexão — não arqueie a lombar na subida.', 'https://musclewiki.com/exercise/machine-hamstring-curl'),
+                mkEx('ex_tha_27', 'Afundo reverso alternado com halteres', 'Glúteos / Quadríceps', '2', '10–12/lado', 75, 'RIR 2–3. Passo para trás controlado com leve inclinação do tronco à frente (coluna neutra), baixo estresse axial.', 'https://musclewiki.com/exercise/dumbbell-alternating-reverse-lunge'),
+                mkEx('ex_tha_28', 'Abdução de quadril na polia (ou abdutora)', 'Glúteo Médio', '2', '12–15/lado', 60, 'RIR 2. Tronco ereto apoiado na polia; abra a perna lateralmente sem inclinar o tronco.', 'https://musclewiki.com/exercise/cable-standing-hip-abduction'),
+                mkEx('ex_tha_29', 'Coice na polia (perna estendida)', 'Glúteos', '2', '12–15/lado', 60, 'RIR 2. Finalizador de glúteo máximo; extensão limpa no quadril com abdômen travado protegendo a lombar.', 'https://musclewiki.com/exercise/cable-standing-straight-leg-glute-kickback')
+              ]
+            },
+            {
+              id: 'w_tha_sab',
+              label: 'Sábado (Opcional) - Cardio e Core',
+              focus: 'Condicionamento, Mobilidade e Estabilidade Lombar',
+              exercises: [
+                mkEx('ex_tha_30', 'Perdigueiro (Bird Dog)', 'Estabilidade Lombar / Core', '3', '8–10/lado', 45, 'Mobilidade e controle da coluna. Estenda braço e perna opostos mantendo pelve nivelada e abdômen firme; pausa de 2s.', 'https://musclewiki.com/exercise/bird-dog'),
+                mkEx('ex_tha_31', 'Ponte de glúteos no solo (Glute Bridge)', 'Glúteos / Mobilidade', '3', '15', 45, 'Ativação de glúteos e alívio lombar. Empurre pelos calcanhares e contraia glúteos por 2s sem hiperextender lombar.', 'https://musclewiki.com/exercise/glute-bridge'),
+                mkEx('ex_tha_32', 'Dead bug (inseto morto)', 'Core / Abdômen', '3', '10/lado', 45, 'Controle profundo do core; lombar suavemente apoiada no colchonete.', 'https://musclewiki.com/exercise/dead-bug'),
+                mkEx('ex_tha_33', 'Prancha lateral (Side Plank)', 'Oblíquos / Core Lateral', '2', '25–35 s/lado', 45, 'Estabilidade lateral da coluna. Cotovelo abaixo do ombro e quadril elevado; pode apoiar joelhos se precisar.', 'https://musclewiki.com/exercise/side-plank'),
+                mkEx('ex_tha_34', 'Pallof press na polia (ou elástico)', 'Core / Anti-rotação', '2', '12/lado', 45, 'Estabilidade anti-rotação do tronco. Empurre à frente resistindo à tração lateral; pausa de 2s.', 'https://musclewiki.com/exercise/cable-pallof-press'),
+                mkEx('ex_tha_35', 'Cardio moderado de baixo impacto (caminhada inclinada ou bike)', 'Cardio / Condicionamento', '1', '25–35 min', 0, 'Zona 2 — ritmo moderado e confortável, sem impacto na coluna. Fazer apenas se estiver descansada.', 'https://musclewiki.com/pt-br/directory')
               ]
             }
           ]
